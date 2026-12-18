@@ -18,4 +18,4 @@ Help readers compare how one rigid arrow looks as it turns around the X and Y ax
 
 ## Reader experience
 
-Connect each explanation to a visible part of the diagrams. Use simple language and explain perspective terms where they become useful. The exercise should help readers observe, predict and compare what changes as the arrow turns.
+Connect each explanation to a visible part of the diagrams. Use simple language and explain perspective terms where they become useful. The study should help readers observe, predict and compare what changes as the arrow turns.

@@ -7,7 +7,7 @@ import { orient, rotateX, rotateY } from './transforms';
 const close = (a: number, b: number, precision = 8) => expect(a).toBeCloseTo(b, precision);
 
 describe('rotations and projection', () => {
-  it('uses the documented right-handed exercise axes and Y before X', () => {
+  it('uses the documented right-handed study axes and Y before X', () => {
     expect(rotateX([0, 1, 0], 90).map(v => Math.round(v))).toEqual([0, 0, 1]);
     expect(rotateY([1, 0, 0], 90).map(v => Math.round(v))).toEqual([0, 0, -1]);
     const point = [1, 2, 3] as const;

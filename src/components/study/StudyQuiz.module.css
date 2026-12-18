@@ -1,0 +1,15 @@
+.quiz { max-width: 760px; margin-top: 40px; padding: 16px 20px; background: var(--wash); }
+.quiz h2 { margin: 0 0 18px; font: 400 32px/1.1 var(--display-font); }
+.progress { margin: 0 0 20px; color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.question { margin: 0; padding: 0; border: 0; }
+.question legend { margin-bottom: 16px; padding: 0; font-size: 18px; line-height: 1.6; }
+.answers { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 17px; }
+.answers button { text-align: left; }
+.answers button:disabled { cursor: default; }
+.answers .correct { color: var(--ink); text-decoration-style: double; }
+.answers .incorrect { text-decoration-style: dotted; }
+.feedback { margin: 20px 0 12px; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+@media (max-width: 640px) {
+  .quiz { padding: 14px 10px; }
+  .quiz h2 { font-size: 29px; }
+}

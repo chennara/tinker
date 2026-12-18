@@ -1,0 +1,36 @@
+/* Ellipse-specific styles build on the shared Study components. */
+.perspective-study {
+  padding-top: 48px;
+}
+.perspective-study #perspective-title:focus { outline: none; }
+.perspective-study .perspective-introduction { margin-bottom: 22px; }
+.perspective-workspace .perspective-guide { gap: 16px; }
+.perspective-demo .study-reset { flex-shrink: 0; white-space: nowrap; }
+.perspective-demo #perspective-canvas { display: block; width: 100%; }
+.perspective-demo #projection-drawing { fill: none; stroke: var(--drawing-ink); stroke-width: 1.6; }
+.perspective-demo .projection-square { stroke: var(--guide-ink); }
+.perspective-demo .projection-diagonal { stroke: var(--guide-faint); stroke-dasharray: 6 6; }
+.perspective-demo .projected-circle { stroke: var(--drawing-ink); stroke-width: 2.8; }
+.perspective-demo .rear-circle { stroke-dasharray: 7 5; opacity: .6; }
+.perspective-demo .projection-axis { stroke: var(--ink-soft); stroke-dasharray: 8 4; stroke-width: 1.5; }
+.perspective-demo .physical-center { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.perspective-demo .ellipse-center { fill: var(--ink); stroke: var(--sheet); stroke-width: 1; }
+.perspective-demo .projection-tangent { fill: var(--sheet); stroke: var(--ink-soft); }
+.perspective-demo .cylinder-side { stroke: var(--drawing-ink); stroke-width: 2.4; }
+.perspective-demo .cylinder-direction { stroke: var(--ink-soft); stroke-dasharray: 9 5; }
+.perspective-guide .projection-controls { margin: 0; }
+.perspective-guide .projection-controls input[type='range'] { display: block; }
+.perspective-guide .guide-task { font-style: italic; }
+.perspective-guide .guide-navigation { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.perspective-guide .guide-navigation button { text-align: left; font-size: 14px; }
+.perspective-guide .guide-navigation button:disabled { opacity: .4; cursor: default; }
+.perspective-study .perspective-notes a { text-underline-offset: 3px; }
+@media (max-width: 980px) {
+  .perspective-workspace .perspective-guide { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  .perspective-guide .projection-controls { grid-column: 2; grid-row: 1 / span 2; }
+  .perspective-guide .guide-navigation { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .perspective-study { padding-top: 48px; }
+  .perspective-workspace .perspective-guide { display: flex; gap: 20px; }
+}

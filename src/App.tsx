@@ -1,28 +1,31 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
-import { exercises } from './exercises/registry';
-import { RotationExercise } from './exercises/rotated-arrows/RotationExercise';
-import { Arrow } from './exercises/rotated-arrows/components/Arrow';
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { BackButton } from './components/BackButton';
+import { studies } from './studies/registry';
+import { RotatedArrowsStudy } from './studies/rotated-arrows/RotatedArrowsStudy';
+import { Arrow } from './studies/rotated-arrows/components/Arrow';
+import { EllipsesInPerspectiveStudy } from './studies/ellipses-in-perspective/EllipsesInPerspectiveStudy';
+import { EllipsePreview } from './studies/ellipses-in-perspective/EllipsePreview';
 import './styles/global.css';
 
 function Header() {
-  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><span className="brand-mark" aria-hidden="true"><i /><i /></span><span>Tinker</span></Link><nav aria-label="Main navigation"><Link to="/">Exercises</Link><Link to="/about">About</Link></nav></header>;
+  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><span className="brand-mark" aria-hidden="true"><i /><i /></span><span>Tinker</span></Link><nav aria-label="Main navigation"><NavLink to="/about">About</NavLink></nav></header>;
 }
 function Home() {
   return <main className="home">
-    <header className="home-masthead"><p className="home-label">Exercises &amp; observations</p><h1>Tinker</h1><p className="home-description">A collection of interactive exercises for exploring and understanding concepts.</p></header>
+    <header className="home-masthead"><p className="home-description">A collection of interactive drawing studies for exploring form, perspective and the ideas behind what we see.</p></header>
     <section className="home-index" aria-labelledby="index-title">
-      <div className="index-heading"><h2 id="index-title">Exercises</h2><span>{String(exercises.length).padStart(2, '0')}</span></div>
-      {exercises.map((exercise, index) => <article className="index-entry" key={exercise.id}>
+      <div className="index-heading"><h2 id="index-title">Studies</h2><span>{String(studies.length).padStart(2, '0')}</span></div>
+      {studies.map(study => <article className="index-entry" key={study.id}>
         <figure className="index-figure"><div className="index-drawing" aria-hidden="true">
-          <Arrow x={0} y={0} label="Original form" construction={true} />
+          {study.id === 'ellipses' ? <>{[{ rotationY: 25, position: -0.35 }, { rotationY: 45, position: 0 }, { rotationY: 65, position: 0.35 }].map(view => <EllipsePreview key={`${view.rotationY}-${view.position}`} {...view} />)}</> : <><Arrow x={0} y={0} label="Original form" construction={true} />
           <Arrow x={45} y={0} label="A single turn" construction={true} />
-          <Arrow x={45} y={45} label="Combined turns" construction={true} />
-        </div><figcaption><span>Study {String(index + 1).padStart(2, '0')}</span><span>Three views of the same form</span></figcaption></figure>
-        <div className="index-copy"><p className="home-label">{exercise.tags[0]}</p><h3><Link to={exercise.route}>{exercise.title}</Link></h3><p>{exercise.description}</p><p className="index-observation">Turn the form, follow its faces and use its box to understand what you see.</p><Link className="index-open" to={exercise.route}>Open the exercise <span aria-hidden="true">↗</span></Link></div>
+          <Arrow x={45} y={45} label="Combined turns" construction={true} /></>}
+        </div><figcaption><span>{study.label}</span><span>{study.caption}</span></figcaption></figure>
+        <Link className="index-copy" to={study.route} aria-labelledby={`study-${study.id}-title`}><h3 id={`study-${study.id}-title`}>{study.title}</h3><p>{study.description}</p><p className="index-observation">{study.observation}</p></Link>
       </article>)}
     </section>
   </main>;
 }
-function About() { return <main className="about"><p className="eyebrow">About</p><h1>Tinker</h1><p>Tinker is a collection of independent interactive exercises. Each one provides a way to explore a concept through visualization and practice.</p><Link className="inline-link" to="/">View exercises →</Link></main>; }
-function NotFound() { return <main className="about"><h1>Page not found</h1><Link className="inline-link" to="/">Back to Tinker →</Link></main>; }
-export function App() { return <BrowserRouter basename={import.meta.env.BASE_URL}><Header /><Routes><Route path="/" element={<Home />} /><Route path="/rotated-arrows" element={<main><RotationExercise /></main>} /><Route path="/rotation" element={<Navigate to="/rotated-arrows" replace />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} /></Routes></BrowserRouter>; }
+function About() { return <main className="about"><div className="page-browline"><BackButton /><p className="eyebrow">About</p></div><h1>Tinker</h1><p>Tinker is a collection of interactive drawing studies about form, perspective and visual structure. Each study pairs clear diagrams with room to look closely, compare changes and try ideas for yourself.</p><p>The studies are for anyone curious about how drawings describe three-dimensional things. You do not need to know the terminology in advance. Start by observing what changes, then use the explanations and controls to understand why.</p></main>; }
+function NotFound() { return <main className="about"><BackButton /><h1>Page not found</h1></main>; }
+export function App() { return <BrowserRouter basename={import.meta.env.BASE_URL}><Header /><Routes><Route path="/" element={<Home />} /><Route path="/rotated-arrows" element={<main className="study-page"><RotatedArrowsStudy /></main>} /><Route path="/rotation" element={<Navigate to="/rotated-arrows" replace />} /><Route path="/ellipses-in-perspective" element={<main className="study-page"><EllipsesInPerspectiveStudy /></main>} /><Route path="/circles-in-perspective" element={<Navigate to="/ellipses-in-perspective" replace />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} /></Routes></BrowserRouter>; }

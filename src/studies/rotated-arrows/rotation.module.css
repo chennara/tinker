@@ -1,0 +1,49 @@
+.scrollRegion { overflow-x: auto; overscroll-behavior-x: contain; }
+.board { display: grid; grid-template-columns: 48px repeat(4, minmax(170px, 1fr)); grid-template-rows: repeat(4, 205px) 56px; min-width: 748px; padding: 12px; }
+.cell { display: flex; min-width: 0; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; }
+.gridAngle { display: flex; align-items: center; justify-content: center; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.gridSection { margin-top: 0; }
+.gridLead { font-size: 17px; line-height: 1.65; color: var(--ink-soft); max-width: 720px; margin: 0 0 22px; }
+.gridSection .gridLead:first-child { margin-bottom: 12px; }
+
+.arrow { display: block; width: min(100%, 220px); height: 205px; overflow: hidden; }
+.face { stroke: var(--drawing-ink); stroke-width: 1.15; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.boxEdge { stroke: var(--guide-ink); stroke-width: 1.1; stroke-dasharray: 5 4; fill: none; pointer-events: none; vector-effect: non-scaling-stroke; }
+.boxEdgeHidden { stroke: var(--guide-faint); stroke-width: .9; stroke-dasharray: 3 5; fill: none; pointer-events: none; vector-effect: non-scaling-stroke; }
+.diagonal { stroke: var(--guide-ink); stroke-width: 1; stroke-dasharray: 5 4; fill: none; pointer-events: none; vector-effect: non-scaling-stroke; }
+.highlightedFace { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 3; }
+
+.playground { margin-top: 40px; padding-top: 0; scroll-margin-top: 24px; }
+.playground:focus { outline: none; }
+.playground .playgroundWorkspace { grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+.playground .playgroundPaper { order: 2; border-right: 0; border-left: 1px solid var(--notebook-margin); }
+.playground .playgroundMargin { order: 1; gap: 16px; padding-top: 16px; }
+.poseCaption { margin: 0; padding: 0 20px; font-size: 13px; color: var(--ink-soft); }
+.interactiveDrawing { display: grid; place-items: center; min-height: 390px; }
+.interactiveDrawing .arrow { height: 370px; width: min(100%, 370px); }
+.observation { padding: 0; background: transparent; }
+.figureNotes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 24px 0 0 298px; }
+.figureNotes > .observation { font-size: 15px; line-height: 1.6; margin: 0; color: var(--ink-soft); }
+.explorationTitle { margin: 0 0 14px; font: 400 34px/1.1 var(--display-font); letter-spacing: -.02em; }
+
+.vpStudy { margin: 16px 0; background: var(--sheet); }
+.vpStudy svg { display: block; width: 100%; max-height: 270px; color: var(--ink); }
+.vpStudy figcaption { padding: 0 14px 14px; font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+.parallelEdge { stroke: var(--ink); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.convergenceGuide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.vpLabel { fill: var(--ink); font: 12px var(--body-font); }
+
+@media (max-width: 980px) {
+  .playground .playgroundWorkspace { grid-template-columns: 1fr; gap: 20px; }
+  .playground .playgroundPaper { order: 1; border-left: 0; }
+  .playground .playgroundMargin { order: 2; padding-top: 0; max-width: none; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
+  .playground .playgroundMargin > :first-child { grid-row: span 2; }
+  .playground .playgroundWorkspace > .playgroundMargin { border-left: 1px solid var(--notebook-margin); padding-left: 18px; }
+  .figureNotes { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .playground .playgroundMargin, .figureNotes { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .playground .playgroundHeading { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .interactiveDrawing { min-height: 290px; }
+  .interactiveDrawing .arrow { height: 280px; width: min(100%, 300px); }
+}

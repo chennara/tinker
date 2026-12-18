@@ -6,7 +6,9 @@ Tinker is for people who want to understand ideas by looking closely, trying som
 
 ## What readers should get
 
-Each exercise should help readers notice a specific relationship, make a prediction or investigate an idea. Explanations should direct attention to a visible part of the exercise. Interactions should help readers explore or check what they observe.
+Call each interactive exploration a **study**. Use **studies** for the collection, **Study 01** for catalogue captions and **Perspective studies** for the subject browline. A study invites readers to observe, compare and explore. An optional quiz or practice activity can sit within a study.
+
+Each study should help readers notice a specific relationship, make a prediction or investigate an idea. Explanations should direct attention to a visible part of the study. Interactions should help readers explore or check what they observe.
 
 Readers can explore freely. Testing understanding should come from observing a result and comparing it with a prediction.
 
