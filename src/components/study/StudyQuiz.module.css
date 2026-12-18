@@ -7,3 +7,4 @@
 .answers .correct { color: var(--ink); text-decoration-style: double; }
 .answers .incorrect { text-decoration-style: dotted; }
 .feedback { margin: 20px 0 12px; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+.feedback:empty { margin: 0; }

@@ -84,7 +84,7 @@ button { cursor: pointer; }
 .study-browline { margin-bottom: 32px; }
 @media (max-width: 1360px) {
   .topbar { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 4px; }
-  .header-theme { position: static; }
+  .header-theme { position: static; margin-inline-start: 12px; }
   .page-browline { display: block; }
   .page-browline > .back-link { justify-self: start; margin: 0 0 8px; text-align: left; }
 }

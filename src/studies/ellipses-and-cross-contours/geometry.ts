@@ -50,6 +50,16 @@ export function recedingCylinder(angle: number): Cylinder {
     u: [Math.cos(radians), 0, -Math.sin(radians)], v: [0, 1, 0], camera: contourCamera });
 }
 
+export function cylinderConstructionBox(model: Cylinder) {
+  const ends = [model.rings[0], model.rings[model.rings.length - 1]];
+  const caps = ends.map(ring => [
+    ring.project(-1, -1), ring.project(1, -1), ring.project(1, 1), ring.project(-1, 1),
+  ] as const);
+  const [first, last] = caps;
+  const rails = first.map((point, index) => [point, last[index]] as const);
+  return { caps, rails };
+}
+
 export function arcPath(plane: CirclePlane, start = 0, end = Math.PI * 2): string {
   return Array.from({ length: 121 }, (_, i) => {
     const angle = start + (end - start) * i / 120;

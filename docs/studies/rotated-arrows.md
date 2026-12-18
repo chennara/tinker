@@ -2,6 +2,8 @@
 
 Route: `/rotated-arrows`
 
+The homepage thumbnail shows three solid arrow views without construction boxes.
+
 ## Purpose
 
 Help readers compare how one rigid arrow looks as it turns around the X and Y axes. Its real dimensions stay fixed while its projected proportions, visible faces and edge directions change.

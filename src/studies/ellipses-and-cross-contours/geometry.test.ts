@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { recedingCylinder, verticalCylinder, type CirclePlane } from './geometry';
+import { cylinderConstructionBox, recedingCylinder, verticalCylinder, type CirclePlane } from './geometry';
 
 function checkEllipse(plane: CirclePlane) {
   const ellipse = plane.ellipse!;
@@ -34,6 +34,37 @@ test('near cylinder arcs reverse curvature at eye level while the sides remain v
   for (const [a, b] of model.tangents) expect(a.x).toBeCloseTo(b.x);
 });
 
+test('construction boxes have two square ends tangent to the circular ends', () => {
+  for (const model of [verticalCylinder(), ...[15, 30, 65].map(recedingCylinder)]) {
+    const box = cylinderConstructionBox(model);
+    const ends = [model.rings[0], model.rings[model.rings.length - 1]];
+    expect(box.caps).toHaveLength(2);
+    expect(box.rails).toHaveLength(4);
+    box.caps.forEach((corners, index) => {
+      const ring = ends[index];
+      const area = corners.reduce((sum, a, i) => {
+        const b = corners[(i + 1) % corners.length];
+        return sum + a.x * b.y - a.y * b.x;
+      }, 0);
+      const side = (i: number, point: { x: number; y: number }) => {
+        const a = corners[i], b = corners[(i + 1) % corners.length];
+        return (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x);
+      };
+      [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([u, v], i) => {
+        expect(side(i, ring.project(u, v))).toBeCloseTo(0, 7);
+      });
+      for (let i = 0; i < 60; i++) {
+        const angle = i * Math.PI / 30;
+        const point = ring.project(Math.cos(angle), Math.sin(angle));
+        for (let edge = 0; edge < 4; edge++) {
+          expect(Math.sign(area) * side(edge, point)).toBeGreaterThanOrEqual(-1e-7);
+        }
+      }
+    });
+  }
+  for (const [a, b] of cylinderConstructionBox(verticalCylinder()).rails) expect(a.x).toBeCloseTo(b.x);
+});
+
 test('foreshortened cylinders shrink and compress toward the far end with tangent sides', () => {
   for (const angle of [15, 30, 45, 65]) {
     const model = recedingCylinder(angle);
@@ -66,5 +97,12 @@ test('all control extremes fit inside the drawing viewport', () => {
       expect(point.y).toBeGreaterThan(10);
       expect(point.y).toBeLessThan(570);
     }
+  }
+  const boxes = [verticalCylinder(), ...[15, 65].map(recedingCylinder)].map(cylinderConstructionBox);
+  for (const point of boxes.flatMap(box => box.caps.flat())) {
+    expect(point.x).toBeGreaterThan(20);
+    expect(point.x).toBeLessThan(880);
+    expect(point.y).toBeGreaterThan(10);
+    expect(point.y).toBeLessThan(570);
   }
 });

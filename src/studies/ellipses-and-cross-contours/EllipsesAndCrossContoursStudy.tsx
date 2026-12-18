@@ -9,11 +9,13 @@ import { contourControls } from './settings';
 
 interface ContourObservation extends StudyObservation<View> {
   showFarArcs: boolean;
+  showConstructionBox: boolean;
 }
 
 const observations = [
-  { id: 'vertical', mode: 'vertical', showReset: false, showFarArcs: true, figureTitle: 'Above and below eye level', title: 'Compare the curves', copy: 'The cross-contour lines follow equal-sized circles around the cylinder. The solid curves show the near side. Above eye level they bow upward. Below it they bow downward. At eye level they appear straight.', task: 'Compare the solid curves above, at and below eye level. Hide the far arcs to follow only the near surface.' },
-  { id: 'receding', mode: 'receding', showReset: true, showFarArcs: false, figureTitle: 'Into depth', title: 'Look along the cylinder', copy: 'These circular sections are equally spaced along a straight cylinder. Toward the far end, the curves look smaller and closer together. Their openness also changes with the viewing angle.', task: 'Change the cylinder’s direction. Compare the size, openness and spacing of the cross-contours. The straight outer contours touch every ring.' },
+  { id: 'vertical', mode: 'vertical', showReset: false, showFarArcs: true, showConstructionBox: false, figureTitle: 'Above and below eye level', title: 'Compare the curves', copy: 'The cross-contour lines follow equal-sized circles around the cylinder. The solid curves show the near side. Above eye level they bow upward. Below it they bow downward. At eye level they appear straight.', task: 'Compare the solid curves above, at and below eye level. Hide the far arcs to follow only the near surface.' },
+  { id: 'construction', mode: 'vertical', showReset: false, showFarArcs: true, showConstructionBox: true, figureTitle: 'Bound the cylinder with a box', title: 'Read the curves inside the box', copy: 'The same cylinder now sits inside a construction box. Its square ends bound the circular ends, while its long edges follow the cylinder’s direction. Use this frame to read how the near arcs bend above and below eye level.', task: 'Compare the curves against the box’s straight edges. Hide the box to check the same curves on their own.' },
+  { id: 'receding', mode: 'receding', showReset: true, showFarArcs: false, showConstructionBox: true, figureTitle: 'Into depth', title: 'Look along the cylinder', copy: 'These circular sections are equally spaced along a straight cylinder. Toward the far end, the curves look smaller and closer together. Their openness also changes with the viewing angle. The construction box follows the cylinder into depth.', task: 'Change the cylinder’s direction. Compare the size, openness and spacing of the cross-contours. Hide the box to follow the cylinder’s straight outer contours, which touch every ring.' },
 ] as const satisfies readonly ContourObservation[];
 
 export function EllipsesAndCrossContoursStudy() {
@@ -21,12 +23,14 @@ export function EllipsesAndCrossContoursStudy() {
   const [angle, setAngle] = useState<number>(contourControls.turn.initial);
   const [direction, setDirection] = useState(true);
   const [rear, setRear] = useState(true);
+  const [construction, setConstruction] = useState<Record<View, boolean>>({ vertical: true, receding: true });
   const observation = observations[step];
 
   function reset() {
     setAngle(contourControls.turn.initial);
     setDirection(true);
     setRear(true);
+    setConstruction({ vertical: true, receding: true });
   }
 
   return <Study id="contours-title" label="03 / Cross-contours"
@@ -35,7 +39,7 @@ export function EllipsesAndCrossContoursStudy() {
     introductionClassName={styles.introduction}
     introduction={<>
       <p>Cross-contour lines wrap around a form to describe its surface. Here, they follow circles around a cylinder. Near eye level, the curves look flatter. Farther above or below it, they bend more.</p>
-      <p>Compare the cross-contours above, at and below eye level. In the next observation, turn the cylinder and compare their size and spacing.</p>
+      <p>Compare the cross-contours above, at and below eye level, then use a construction box to follow their curves. Finally, turn the cylinder and compare their size and spacing.</p>
     </>}
   >
     <StudyExplore observation={observation} index={step} total={observations.length}
@@ -45,12 +49,13 @@ export function EllipsesAndCrossContoursStudy() {
           {observation.mode === 'receding' && <label className={study.sliderLabel} htmlFor="contours-angle">Rotate <output>{angle}°</output>
             <input id="contours-angle" type="range" min={contourControls.turn.min} max={contourControls.turn.max} value={angle} onChange={event => setAngle(Number(event.target.value))} />
           </label>}
+          {observation.showConstructionBox && <p><button type="button" className={study.textButton} aria-pressed={construction[observation.mode]} onClick={() => setConstruction(current => ({ ...current, [observation.mode]: !current[observation.mode] }))}>{construction[observation.mode] ? 'Hide' : 'Show'} construction box</button></p>}
           <p><button type="button" className={study.textButton} aria-pressed={direction} onClick={() => setDirection(!direction)}>{direction ? 'Hide' : 'Show'} cylinder direction</button></p>
           {observation.showFarArcs && <p><button type="button" className={study.textButton} aria-pressed={rear} onClick={() => setRear(!rear)}>{rear ? 'Hide' : 'Show'} far arcs</button></p>}
         </div>
       }
     >
-      <ContourDiagram view={observation.mode} angle={angle} direction={direction} rear={observation.showFarArcs ? rear : true} />
+      <ContourDiagram view={observation.mode} angle={angle} direction={direction} rear={observation.showFarArcs ? rear : true} construction={observation.showConstructionBox && construction[observation.mode]} />
     </StudyExplore>
     <div className={study.reading} aria-label="Drawing notes">
       <section><span className={study.sectionNumber}>Notice / 01</span><h2>The near arc<br /><em>changes direction</em></h2>
