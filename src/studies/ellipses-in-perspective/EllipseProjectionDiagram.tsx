@@ -1,4 +1,5 @@
 import { type Point, projectCircle } from './geometry';
+import { ellipseDrawing, ellipseScene } from './settings';
 
 interface EllipseProjectionDiagramProps {
   rotation: number;
@@ -46,23 +47,24 @@ function CirclePlane({ plane, construction, axes, rear = false }: {
 }
 
 export function EllipseProjectionDiagram({ rotation, position, construction, axes, cylinder }: EllipseProjectionDiagramProps) {
-  const distance = 4;
+  const { distance, cylinderLength } = ellipseScene;
+  const { center, fitExtent } = ellipseDrawing;
   const near = projectCircle(rotation, distance, position);
-  const far = projectCircle(rotation, distance, position, 1.8);
+  const far = projectCircle(rotation, distance, position, cylinderLength);
   // Tangency uses the camera's horizontal offset from the translated circle.
   const cameraAlongU = distance * Math.sin(rotation * Math.PI / 180) - position * Math.cos(rotation * Math.PI / 180);
   const r2 = cameraAlongU * cameraAlongU;
   const tangentScale = r2 > 1 ? Math.sqrt(r2 - 1) / r2 : 0;
   // Keep every allowed view on the page, including the square corners.
   const bounds = [near, far].flatMap(plane => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => plane.project(u, v)));
-  const extentX = Math.max(...bounds.map(p => Math.abs(p.x - 450)));
-  const extentY = Math.max(...bounds.map(p => Math.abs(p.y - 270)));
-  const scale = Math.min(1, 410 / extentX, 230 / extentY);
+  const extentX = Math.max(...bounds.map(p => Math.abs(p.x - center.x)));
+  const extentY = Math.max(...bounds.map(p => Math.abs(p.y - center.y)));
+  const scale = Math.min(1, fitExtent.x / extentX, fitExtent.y / extentY);
 
-  return <svg id="perspective-canvas" viewBox="0 0 900 600" role="img" aria-labelledby="projection-title projection-desc">
+  return <svg id="perspective-canvas" viewBox={ellipseDrawing.viewBox} role="img" aria-labelledby="projection-title projection-desc">
     <title id="projection-title">A circle and its square in perspective</title>
     <desc id="projection-desc">A circle inside its square. Its horizontal position can change while its height stays fixed. The open marker shows the perspective center, located by the projected square diagonals. The filled marker shows the ellipse center, where its axes cross.{cylinder ? ' Two circular ends are joined to form a cylinder. Its rear edges are shown through the form.' : ''}</desc>
-    <g id="projection-drawing" transform={`translate(450 270) scale(${scale}) translate(-450 -270)`}>
+    <g id="projection-drawing" transform={`translate(${center.x} ${center.y}) scale(${scale}) translate(${-center.x} ${-center.y})`}>
       {cylinder && <>
         <CirclePlane plane={far} construction={construction} axes={axes} rear />
         {r2 > 1 && [-1, 1].map(sign => {

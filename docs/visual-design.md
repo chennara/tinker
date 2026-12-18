@@ -48,8 +48,12 @@ Keep the Tinker mark and navigation together in the page's content column, on th
 
 Place technical drawings on a distinct, quiet surface so their edges remain easy to read. Keep construction lines visually secondary to the main form. Highlighting, focus states and control states should be clear without adding decorative interface elements. Controls should use the shared type, ink and focus styles.
 
+Drawing exercises and quizzes share the quiet practice box in `src/components/study/StudyPractice.tsx` and its CSS module. Reuse its wash background, spacing, heading scale and numbered label.
+
+Guided observations share `src/components/study/StudyExplore.tsx` and its CSS module for figure headings, reset placement, margin notes and responsive navigation. Studies provide their own diagrams and controls through its slots.
+
 Each study may choose its own diagram scale, workspace arrangement and useful controls. Keep the shared page shell, typography, palette roles and calm editorial rhythm consistent across studies.
 
 ## Homepage
 
-Present the available studies as an open catalogue. Use a thumbnail drawn from the actual study where practical, with a descriptive title and concise explanation. Let the catalogue grow only as studies are added. Keep the page clear and intentional at any collection size.
+Present the available studies as an open catalogue. Use a thumbnail drawn from the actual study where practical, with a descriptive title and concise explanation. Link both the thumbnail and title, and keep the description as selectable text. Hovering or focusing the thumbnail underlines its study title. Thumbnail links have an accessible name and a visible keyboard focus indicator. Let the catalogue grow only as studies are added. Keep the page clear and intentional at any collection size.

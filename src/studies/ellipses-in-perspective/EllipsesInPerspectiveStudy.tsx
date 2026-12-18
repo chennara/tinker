@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Study } from '../../components/study/Study';
+import { StudyExplore, type StudyObservation } from '../../components/study/StudyExplore';
 import { StudyQuiz, type StudyQuestion } from '../../components/study/StudyQuiz';
 import styles from '../../components/study/Study.module.css';
 import { EllipseProjectionDiagram } from './EllipseProjectionDiagram';
 import './ellipses.css';
+import { ellipseControls } from './settings';
 
 const questions = [
   { prompt: 'At 0° rotation, how do the perspective center and ellipse center relate?', answers: ['They coincide', 'They are farthest apart'], correctAnswer: 0, explanation: 'Face-on, the projected circle and ellipse have the same center.' },
@@ -14,45 +16,71 @@ const questions = [
   { prompt: 'Where should the ellipse touch its surrounding square?', answers: ['At the four tangent points', 'At the four corners'], correctAnswer: 0, explanation: 'The curve touches each side at a tangent point and stays clear of the corners.' },
 ] as const satisfies readonly StudyQuestion[];
 
-const steps = [
-  [
-    'Find the two centers',
-    'The square’s diagonals meet at the perspective center. The ellipse center is where its major and minor axes cross. Watch it move as the circle rotates.',
-    'Start at 0°, then change the rotation. Watch how the two centers relate.',
-  ],
-  [
-    'Move the circle across',
-    'The horizontal position slider moves the circle left or right at the same height. When it is face-on, this shifts its position but keeps it round. When it is rotated, its perspective can change too.',
-    'Rotate the circle, hold that angle, then move it left or right. Notice how the ellipse changes.',
-  ],
-  [
-    'Build a cylinder',
-    'The minor axes of the end ellipses follow the cylinder’s centerline. Use them to line up the ends. The dashed line connects their perspective centers and shows the cylinder’s direction.',
-    'Change the rotation and horizontal position. Follow where the straight sides touch each ellipse.',
-  ],
-];
+interface EllipseObservation extends StudyObservation<'circle' | 'cylinder'> {
+  layers: { construction: boolean; axes: boolean };
+}
+
+const observations = [
+  {
+    id: "rotate",
+    mode: "circle",
+    figureTitle: "Rotate a circle",
+    title: "Find the two centers",
+    copy: "The square’s diagonals meet at the perspective center. The ellipse center is where its major and minor axes cross. Watch it move as the circle rotates.",
+    task: "Start at 0°, then change the rotation. Watch how the two centers relate.",
+    showReset: true,
+    layers: {
+      construction: true,
+      axes: true
+    }
+  },
+  {
+    id: "move",
+    mode: "circle",
+    figureTitle: "Move the circle",
+    title: "Move the circle across",
+    copy: "After you rotate the circle, moving it left or right changes how directly you see its face. The ellipse can look rounder or flatter. This is its openness. Rounder means more open. Flatter means less open.",
+    task: "Set rotation to 45°, keep it fixed and move Horizontal position from left to right. The ellipse becomes rounder and more open. At 0° rotation, it stays round as it moves.",
+    showReset: true,
+    layers: {
+      construction: true,
+      axes: true
+    }
+  },
+  {
+    id: "cylinder",
+    mode: "cylinder",
+    figureTitle: "Construct a cylinder",
+    title: "Construct a cylinder",
+    copy: "The minor axes of the end ellipses follow the cylinder’s centerline. Use them to line up the ends. The dashed line connects their perspective centers and shows the cylinder’s direction.",
+    task: "Change the rotation and horizontal position. Follow where the straight sides touch each ellipse.",
+    showReset: true,
+    layers: {
+      construction: false,
+      axes: true
+    }
+  }
+] as const satisfies readonly EllipseObservation[];
 
 export function EllipsesInPerspectiveStudy() {
-  const [rotation, setRotation] = useState(0);
-  const [position, setPosition] = useState(0);
+  const [rotation, setRotation] = useState<number>(ellipseControls.rotation.initial);
+  const [position, setPosition] = useState<number>(ellipseControls.position.initial);
   const [step, setStep] = useState(0);
-  const [construction, setConstruction] = useState(true);
-  const [axes, setAxes] = useState(true);
-  const backButton = useRef<HTMLButtonElement>(null);
-  const [title, copy, task] = steps[step];
+  const [construction, setConstruction] = useState<boolean>(observations[0].layers.construction);
+  const [axes, setAxes] = useState<boolean>(observations[0].layers.axes);
+  const observation = observations[step];
 
   function changeStep(next: number) {
     setStep(next);
-    setConstruction(next < 2);
-    setAxes(true);
-    if (next === steps.length - 1) backButton.current?.focus({ preventScroll: true });
+    setConstruction(observations[next].layers.construction);
+    setAxes(observations[next].layers.axes);
   }
 
   function reset() {
-    setRotation(0);
-    setPosition(0);
-    setConstruction(step < 2);
-    setAxes(true);
+    setRotation(ellipseControls.rotation.initial);
+    setPosition(ellipseControls.position.initial);
+    setConstruction(observation.layers.construction);
+    setAxes(observation.layers.axes);
   }
 
   return <Study
@@ -67,41 +95,30 @@ export function EllipsesInPerspectiveStudy() {
       <p>Rotate the circle, then move it left or right at the same height. Notice how the ellipse changes.</p>
     </>}
   >
-    <div className={`${styles.studyRow} perspective-workspace`}>
-      <section className={`${styles.paper} perspective-demo`} aria-labelledby="demo-title">
-        <div className={styles.paperHeading}>
-          <div><span className={styles.figureNumber}>Fig. 01</span><h2 id="demo-title">Rotate a circle</h2></div>
-          <button type="button" className={`${styles.textButton} study-reset`} onClick={reset}>Reset view</button>
-        </div>
-        <EllipseProjectionDiagram rotation={rotation} position={position / 10} construction={construction} axes={axes} cylinder={step === 2} />
-      </section>
-      <aside className={`${styles.margin} perspective-guide`} aria-labelledby="guide-title">
-        <div className={styles.note}>
-          <p className={styles.sectionNumber}>Explore · {step + 1} of {steps.length}</p>
-          <h3 id="guide-title">{title}</h3><p>{copy}</p><p className="guide-task">{task}</p>
-        </div>
+    <StudyExplore observation={observation} index={step} total={observations.length}
+      onNavigate={changeStep} onReset={reset} hideNextAtEnd navigationFocus="back-at-end"
+      className="perspective-workspace" figureClassName="perspective-demo"
+      controls={
         <div className={`${styles.sliders} projection-controls`}>
           <label className={styles.sliderLabel} htmlFor="circle-tilt">Rotation <output>{rotation}°</output>
-            <input id="circle-tilt" aria-label="Rotation" type="range" min="-78" max="78" value={rotation} onChange={event => setRotation(Number(event.target.value))} />
+            <input id="circle-tilt" aria-label="Rotation" type="range" min={ellipseControls.rotation.min} max={ellipseControls.rotation.max} value={rotation} onChange={event => setRotation(Number(event.target.value))} />
           </label>
-          <label className={styles.sliderLabel} htmlFor="circle-position">Horizontal position <output>{(position / 10).toFixed(1)} units</output>
-            <input id="circle-position" aria-label="Horizontal position" type="range" min="-12" max="12" step="1" value={position} aria-valuetext={`${(position / 10).toFixed(1)} units`} onChange={event => setPosition(Number(event.target.value))} />
+          <label className={styles.sliderLabel} htmlFor="circle-position">Horizontal position <output>{(position * ellipseControls.position.unitsPerStep).toFixed(1)} units</output>
+            <input id="circle-position" aria-label="Horizontal position" type="range" min={ellipseControls.position.min} max={ellipseControls.position.max} step={ellipseControls.position.step} value={position} aria-valuetext={`${(position * ellipseControls.position.unitsPerStep).toFixed(1)} units`} onChange={event => setPosition(Number(event.target.value))} />
           </label>
           <p className={`${styles.compactVisibility} projection-visibility`}>
             <button type="button" className={styles.textButton} aria-pressed={construction} onClick={() => setConstruction(!construction)}>{construction ? 'Hide construction' : 'Show construction'}</button> to follow the curve.<br />
             <button type="button" className={styles.textButton} aria-pressed={axes} onClick={() => setAxes(!axes)}>{axes ? 'Hide centers and axes' : 'Show centers and axes'}</button> to compare.<br />
           </p>
         </div>
-        <div className="guide-navigation">
-          <button ref={backButton} className={styles.textButton} type="button" disabled={step === 0} onClick={() => changeStep(step - 1)}>Back</button>
-          {step < steps.length - 1 && <button className={styles.textButton} type="button" onClick={() => changeStep(step + 1)}>Next observation →</button>}
-        </div>
-      </aside>
-    </div>
+      }
+    >
+      <EllipseProjectionDiagram rotation={rotation} position={position * ellipseControls.position.unitsPerStep} construction={construction} axes={axes} cylinder={observation.mode === 'cylinder'} />
+    </StudyExplore>
     <div className={`${styles.reading} perspective-notes`} aria-label="Drawing notes">
       <section><span className={styles.sectionNumber}>Notice / 01</span><h2>Shape and<br /><em>symmetry</em></h2>
         <p>The <strong>major axis</strong> is the ellipse’s longest diameter. The <strong>minor axis</strong> is its shortest. They cross at the ellipse center, and each divides the curve into matching halves.</p>
-        <p>As the circle turns toward an edge-on view, the ellipse narrows. A circle has equal diameters; a narrow ellipse has a much shorter minor diameter.</p>
+        <p>As the circle turns toward an edge-on view, the ellipse narrows. A circle has equal diameters. A narrow ellipse has a much shorter minor diameter.</p>
       </section>
       <section><span className={styles.sectionNumber}>Notice / 02</span><h2>One circle,<br /><em>two centers</em></h2>
         <p>The square’s diagonals always meet at the <strong>perspective center</strong>, where the original circle’s center appears in the drawing. The filled marker is the <strong>ellipse center</strong>, where the major and minor axes cross.</p>
@@ -111,7 +128,7 @@ export function EllipsesInPerspectiveStudy() {
         <p>The four <strong>tangent points</strong> are where the circle touches the square’s sides.</p>
         <p>Draw a smooth curve through these points, keeping it clear of the corners. They usually are not the ends of the ellipse’s axes.</p>
       </section>
-      <section><span className={styles.sectionNumber}>Notice / 04</span><h2>Make a<br /><em>cylinder</em></h2>
+      <section><span className={styles.sectionNumber}>Notice / 04</span><h2>Construct a<br /><em>cylinder</em></h2>
         <p>A cylinder has two circular ends. The <strong>minor axis</strong> of each ellipse follows the cylinder’s centerline. Use it to line up the ends. The dashed line joins their perspective centers and shows the same direction.</p>
         <p>Compare the ends, then draw the two straight sides where they meet the ellipses. The rear circle is dashed so you can see it through the cylinder.</p>
       </section>

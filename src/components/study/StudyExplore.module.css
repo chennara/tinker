@@ -1,0 +1,13 @@
+.guide { gap: var(--explore-guide-gap, 20px); }
+.task { font-style: italic; }
+.navigation { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.navigation button { font-size: 14px; text-align: left; }
+.navigation button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 980px) {
+  .guide { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  .controls { grid-column: 2; grid-row: 1 / span 2; }
+  .navigation { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .guide { display: flex; gap: 20px; }
+}

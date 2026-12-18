@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { StudyPractice } from './StudyPractice';
 import study from './Study.module.css';
 import styles from './StudyQuiz.module.css';
 
@@ -10,7 +11,6 @@ export interface StudyQuestion {
 }
 
 export function StudyQuiz({ questions }: { questions: readonly StudyQuestion[] }) {
-  const titleId = useId();
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -35,9 +35,7 @@ export function StudyQuiz({ questions }: { questions: readonly StudyQuestion[] }
     shouldFocusAnswer.current = true;
   }
 
-  return <section className={styles.quiz} aria-labelledby={titleId}>
-    <p className={study.sectionNumber}>Practice / 01</p>
-    <h2 id={titleId}>Check what you noticed</h2>
+  return <StudyPractice title="Check what you noticed">
     <p className={styles.progress}>{complete
       ? `Practice complete · ${score} of ${questions.length} correct`
       : `Question ${questionIndex + 1} of ${questions.length}`}</p>
@@ -63,5 +61,5 @@ export function StudyQuiz({ questions }: { questions: readonly StudyQuestion[] }
     {(complete || selectedAnswer !== null) && <button ref={nextButton} className={study.textButton} type="button" onClick={advance}>
       {complete ? 'Practice again' : questionIndex === questions.length - 1 ? 'See results' : 'Next question'}
     </button>}
-  </section>;
+  </StudyPractice>;
 }

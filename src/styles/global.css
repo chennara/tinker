@@ -57,14 +57,15 @@ button { cursor: pointer; }
 .index-entry { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 38px; align-items: start; }
 .index-entry + .index-entry { margin-top: 64px; }
 .index-figure { margin: 0; min-width: 0; }
+.index-thumbnail-link { display: block; text-decoration: none; }
 .index-drawing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; min-height: 340px; padding: 30px 16px; background: var(--sheet); border-right: 1px solid var(--notebook-margin); }
 .index-drawing svg { width: 100%; height: auto; aspect-ratio: 200 / 230; }
 .index-figure figcaption { display: flex; justify-content: space-between; gap: 15px; margin-top: 14px; color: var(--ink-soft); font-size: 12px; }
 .index-figure figcaption > span:last-child { font-style: italic; }
 .index-copy { padding-top: 16px; }
 .index-copy h3 { margin: 0 0 22px; font: 400 42px/1.07 var(--display-font); letter-spacing: -.025em; }
-.index-copy { color: inherit; text-decoration: none; }
-.index-copy:hover h3, .index-copy:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.index-title-link { color: inherit; text-decoration: none; }
+.index-title-link:hover, .index-title-link:focus-visible, .index-entry:has(.index-thumbnail-link:is(:hover, :focus-visible)) .index-title-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .index-copy > p { color: var(--ink-soft); font-size: 17px; line-height: 1.6; margin: 0 0 16px; }
 .about { max-width: 1280px; margin: auto; padding: 48px var(--page-gutter) var(--page-bottom); }
 .about .page-browline { margin-bottom: 32px; }

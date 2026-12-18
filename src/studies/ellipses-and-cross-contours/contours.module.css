@@ -1,0 +1,14 @@
+.introduction { margin-bottom: 24px; }
+.diagram { display: block; width: 100%; height: auto; }
+.diagram, .preview { fill: none; stroke: var(--drawing-ink); stroke-width: 1.6; }
+.nearArc { stroke: var(--ink); stroke-width: 3.2; }
+.silhouette { stroke: var(--drawing-ink); stroke-width: 2; }
+.direction { stroke: var(--ink-soft); stroke-dasharray: 9 5; stroke-width: 1.4; }
+.rear { stroke: var(--guide-ink); stroke-width: 1.2; stroke-dasharray: 7 6; opacity: .65; }
+.horizon { stroke: var(--guide-ink); stroke-width: 1.2; }
+.horizonLine { stroke-dasharray: 12 7; }
+.horizon circle { fill: var(--ink-soft); stroke: none; }
+.eye { fill: var(--sheet); stroke: var(--ink-soft); stroke-width: 1.8; stroke-linejoin: round; }
+.controls { display: grid; gap: 18px; }
+.controls p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.preview { grid-column: 1 / -1; max-height: 280px; }

@@ -1,0 +1,9 @@
+.practice { max-width: 760px; margin-top: 40px; padding: 16px 20px; background: var(--wash); }
+.practice h2 { margin: 0 0 18px; font: 400 32px/1.1 var(--display-font); }
+.practice ol { margin: 0; padding-left: 24px; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+.practice li + li { margin-top: 10px; }
+@media (max-width: 640px) {
+  .practice { padding: 14px 10px; }
+  .practice h2 { font-size: 29px; }
+  .practice ol { font-size: 16px; }
+}
