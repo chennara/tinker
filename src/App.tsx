@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { BackButton } from './components/BackButton';
+import { ThemeToggle } from './components/ThemeToggle';
 import { studies } from './studies/registry';
 import { RotatedArrowsStudy } from './studies/rotated-arrows/RotatedArrowsStudy';
 import { Arrow } from './studies/rotated-arrows/components/Arrow';
@@ -8,7 +9,7 @@ import { EllipsePreview } from './studies/ellipses-in-perspective/EllipsePreview
 import './styles/global.css';
 
 function Header() {
-  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><span className="brand-mark" aria-hidden="true"><i /><i /></span><span>Tinker</span></Link><nav aria-label="Main navigation"><NavLink to="/about">About</NavLink></nav></header>;
+  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><span className="brand-mark" aria-hidden="true"><i /><i /></span><span>Tinker</span></Link><nav aria-label="Main navigation"><NavLink to="/about">About</NavLink></nav><div className="header-theme"><ThemeToggle /></div></header>;
 }
 function Home() {
   return <main className="home">

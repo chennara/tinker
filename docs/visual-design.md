@@ -30,6 +30,8 @@ Use warm near-white page paper, pale grey drawing surfaces, charcoal text and ne
 
 Shared values live in `src/styles/global.css`. Components should use the tokens rather than repeat palette values. Add local tokens only when a study needs a visual distinction the shared palette cannot express.
 
+Dark mode uses charcoal paper, softer light ink and retuned diagram shading through the same shared tokens. An unboxed 16px sun/moon button sits in the right gutter beside the header, mirroring the back control's 24px offset from the content column. At widths of 1360px and below, bring it inside the header beside About, just as the back control returns inside the page. Keep a clear keyboard focus indicator. Start with the system preference and remember an explicit choice. Ease theme colors over 180ms, without movement or overlays. Skip the fade for reduced motion and on initial load.
+
 ## Type and page structure
 
 Use Averia Serif Libre for display headings and Georgia for prose, captions and emphasis. Keep the type system small and consistent. Use numbered figures and short labels when they help readers connect text to a drawing.
