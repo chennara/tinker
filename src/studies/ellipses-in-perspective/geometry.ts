@@ -1,4 +1,4 @@
-import { projectCirclePlane, type Point } from '../../geometry/circleProjection';
+import { projectCirclePlane, type Point, type Vec3 } from '../../geometry/circleProjection';
 import { ellipseCamera } from './settings';
 export type { Point } from '../../geometry/circleProjection';
 
@@ -11,14 +11,27 @@ export interface Projection {
   angle: number;
 }
 
-/** Positive Y rotation brings the right side nearer. Horizontal position
- * shifts X without changing height. This study's local V points down the page.
+export function hasDistinctAxes({ major, minor }: Pick<Projection, 'major' | 'minor'>): boolean {
+  return minor > 0 && major - minor > major * 1e-6;
+}
+
+interface CirclePose {
+  rotationX?: number;
+  rotationY: number;
+  distance: number;
+  horizontalPosition: number;
+}
+
+/** Rotate about X first, then the fixed Y axis. Positive X rotation brings
+ * the lower edge nearer; positive Y brings the right edge nearer.
+ * This study's local V points down the page.
  */
-export function projectCircle(rotationY: number, distance: number, horizontalPosition: number, end = 0): Projection {
-  const radians = rotationY * Math.PI / 180;
-  const c = Math.cos(radians), s = Math.sin(radians);
-  const plane = projectCirclePlane([horizontalPosition + end * s, 0, distance + end * c],
-    [c, 0, -s], [0, -1, 0], ellipseCamera);
+export function projectCircle({ rotationX = 0, rotationY, distance, horizontalPosition }: CirclePose): Projection {
+  const x = rotationX * Math.PI / 180, y = rotationY * Math.PI / 180;
+  const cx = Math.cos(x), sx = Math.sin(x), cy = Math.cos(y), sy = Math.sin(y);
+  const u: Vec3 = [cy, 0, -sy];
+  const v: Vec3 = [-sy * sx, -cx, -cy * sx];
+  const plane = projectCirclePlane([horizontalPosition, 0, distance], u, v, ellipseCamera);
   const ellipse = plane.ellipse;
   return {
     project: plane.project,

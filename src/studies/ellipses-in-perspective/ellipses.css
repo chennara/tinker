@@ -1,7 +1,13 @@
 /* Ellipse-specific styles build on the shared Study components. */
 .perspective-study {
   padding-top: 48px;
+  --ellipse-major-axis: #246c78;
+  --ellipse-minor-axis: #a45135;
 }
+:root[data-theme=dark] .perspective-study { --ellipse-major-axis: #7fc1cb; --ellipse-minor-axis: #e4a181; }
+.ellipse-major-axis { color: var(--ellipse-major-axis); }
+.ellipse-minor-axis { color: var(--ellipse-minor-axis); }
+.ellipse-equal-axes .ellipse-major-axis, .ellipse-equal-axes .ellipse-minor-axis { color: inherit; }
 .perspective-study #perspective-title:focus { outline: none; }
 .perspective-study .perspective-introduction { margin-bottom: 22px; }
 .perspective-demo #perspective-canvas { display: block; width: 100%; }
@@ -9,13 +15,12 @@
 .perspective-demo .projection-square { stroke: var(--guide-ink); }
 .perspective-demo .projection-diagonal { stroke: var(--guide-faint); stroke-dasharray: 6 6; }
 .perspective-demo .projected-circle { stroke: var(--drawing-ink); stroke-width: 2.8; }
-.perspective-demo .rear-circle { stroke-dasharray: 7 5; opacity: .6; }
 .perspective-demo .projection-axis { stroke: var(--ink-soft); stroke-dasharray: 8 4; stroke-width: 1.5; }
+.perspective-demo .ellipse-major-axis { stroke: var(--ellipse-major-axis); }
+.perspective-demo .ellipse-minor-axis { stroke: var(--ellipse-minor-axis); }
 .perspective-demo .physical-center { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
 .perspective-demo .ellipse-center { fill: var(--ink); stroke: var(--sheet); stroke-width: 1; }
 .perspective-demo .projection-tangent { fill: var(--sheet); stroke: var(--ink-soft); }
-.perspective-demo .cylinder-side { stroke: var(--drawing-ink); stroke-width: 2.4; }
-.perspective-demo .cylinder-direction { stroke: var(--ink-soft); stroke-dasharray: 9 5; }
 .perspective-study .perspective-notes a { text-underline-offset: 3px; }
 .perspective-workspace { --explore-guide-gap: 16px; }
 .perspective-workspace .projection-controls { margin: 0; }

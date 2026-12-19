@@ -11,8 +11,8 @@ export const ellipseDrawing = {
   previewViewBox: '230 60 440 420',
 } as const;
 export const ellipseCamera: PerspectiveCamera = { focalLength: 580, center };
-export const ellipseScene = { distance: 4, cylinderLength: 1.8 } as const;
+export const ellipseScene = { distance: 4 } as const;
 export const ellipseControls = {
-  rotation: { initial: 0, min: -78, max: 78 },
+  rotation: { initial: 0, min: -75, max: 75 },
   position: { initial: 0, min: -12, max: 12, step: 1, unitsPerStep: 0.1 },
 } as const;

@@ -1,6 +1,6 @@
 # Tinker
 
-Tinker is a collection of independent interactive studies. **Rotated arrows** compares sixteen views of one rigid 3D arrow. **Ellipses in perspective** explores projected circles, their centers and axes, and cylinder construction. **Ellipses and cross-contours** explores cylindrical cross-contours, eye-level curvature and foreshortening.
+Tinker is a collection of independent interactive studies. **Rotated arrows** compares sixteen views of one rigid 3D arrow. **Ellipses in perspective** explores projected circles, their centers and axes. **Ellipses and cross-contours** explores cylindrical cross-contours, eye-level curvature and foreshortening.
 
 ## Run
 

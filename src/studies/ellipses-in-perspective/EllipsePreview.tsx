@@ -2,7 +2,7 @@ import { projectCircle } from './geometry';
 import { ellipseDrawing, ellipseScene } from './settings';
 
 export function EllipsePreview({ rotationY, position }: { rotationY: number; position: number }) {
-  const plane = projectCircle(rotationY, ellipseScene.distance, position);
+  const plane = projectCircle({ rotationY, distance: ellipseScene.distance, horizontalPosition: position });
   const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => plane.project(u, v));
   const circle = Array.from({ length: 121 }, (_, i) => plane.project(Math.cos(i * Math.PI / 60), Math.sin(i * Math.PI / 60)));
   const centeringShift = ellipseDrawing.center.x - plane.center.x;

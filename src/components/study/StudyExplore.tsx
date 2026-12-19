@@ -7,7 +7,7 @@ export interface StudyObservation<Mode extends string = string> {
   mode: Mode;
   figureTitle: string;
   title: string;
-  copy: string;
+  copy: ReactNode;
   task: string;
   showReset: boolean;
 }
