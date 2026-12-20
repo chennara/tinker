@@ -17,6 +17,14 @@ Open the address printed by Vite. Routes: `/`, `/rotated-arrows`, `/ellipses-in-
 npm run check
 ```
 
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds the app and publishes `dist` when `main` is pushed, or when run manually.
+
+Branch publishing from `main` serves the source `index.html`, which points to unbuilt TypeScript. It can overwrite the compiled deployment and leave the site blank. The workflow checks the publishing source before deploying.
+
+The production build uses the base path reported by GitHub Pages for its assets and router. It also copies `index.html` to `404.html` so direct study links can load the app.
+
 ## Documentation
 
 The [documentation index](docs/README.md) links to the current project documents.

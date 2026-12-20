@@ -27,12 +27,24 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build for GitHub Pages
-        run: |
-          npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
-          cp dist/index.html dist/404.html
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Check Pages publishing source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pages_build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')"
+          if [ "$pages_build_type" != "workflow" ]; then
+            echo "::error::Set Settings > Pages > Build and deployment > Source to GitHub Actions. Branch publishing serves unbuilt source and can overwrite this deployment."
+            exit 1
+          fi
+      - name: Build for GitHub Pages
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm run build -- --base="${PAGES_BASE_PATH}/"
+          cp dist/index.html dist/404.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
         with:
