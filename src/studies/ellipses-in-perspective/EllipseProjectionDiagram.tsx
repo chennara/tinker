@@ -55,9 +55,8 @@ export function EllipseProjectionDiagram({ plane, construction, axes }: EllipseP
   const extentY = Math.max(...bounds.map(p => Math.abs(p.y - center.y)));
   const scale = Math.min(1, fitExtent.x / extentX, fitExtent.y / extentY);
 
-  return <svg id="perspective-canvas" viewBox={ellipseDrawing.viewBox} role="img" aria-labelledby="projection-title projection-desc">
-    <title id="projection-title">A circle and its square in perspective</title>
-    <desc id="projection-desc">A circle inside its square, rotated around X and Y. The open marker shows the perspective center, located by the projected square diagonals. The filled marker shows the ellipse center.{axes ? ' Unequal major and minor axes are colored. Equal diameters are shown in neutral ink.' : ''}</desc>
+  const description = `A circle inside its square in perspective, rotated around X and Y. The open marker shows the perspective center, located by the projected square diagonals. The filled marker shows the ellipse center.${axes ? ' Unequal major and minor axes are colored. Equal diameters are shown in neutral ink.' : ''}`;
+  return <svg id="perspective-canvas" viewBox={ellipseDrawing.viewBox} role="img" aria-label={description}>
     <g id="projection-drawing" transform={`translate(${center.x} ${center.y}) scale(${scale}) translate(${-center.x} ${-center.y})`}>
       <CirclePlane plane={plane} construction={construction} axes={axes} />
     </g>

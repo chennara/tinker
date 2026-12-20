@@ -3,6 +3,7 @@ import { BackButton } from './components/BackButton';
 import { ThemeToggle } from './components/ThemeToggle';
 import { studies } from './studies/registry';
 import { StudyCard } from './components/catalogue/StudyCard';
+import { StudyNavigation } from './components/study/StudyNavigation';
 import './styles/global.css';
 
 function Header() {
@@ -24,7 +25,7 @@ export function App() {
     <Header />
     <Routes>
       <Route path="/" element={<Home />} />
-      {studies.map(({ id, route, Page }) => <Route key={id} path={route} element={<main className="study-page"><Page /></main>} />)}
+      {studies.map(({ id, route, Page }, index) => <Route key={id} path={route} element={<main className="study-page"><Page /><StudyNavigation next={studies[index + 1]} /></main>} />)}
       {studies.flatMap(study => study.aliases.map(alias => <Route key={alias} path={alias} element={<Navigate to={study.route} replace />} />))}
       <Route path="/about" element={<About />} />
       <Route path="*" element={<NotFound />} />

@@ -1,7 +1,8 @@
-.study { max-width: 1280px; margin: 0 auto; padding: 48px var(--page-gutter) var(--page-bottom); }
+.study { max-width: 1280px; margin: 0 auto; padding: 48px var(--page-gutter) 0; }
 .heading { display: block; padding-bottom: 0; margin-bottom: 32px; }
 .kicker { width: 100%; max-width: none; margin: 0 0 32px; display: flex; justify-content: space-between; gap: 16px; font: var(--browline-type); color: var(--ink-soft); }
 .heading h1 { margin: 0; font: 400 clamp(42px, 5vw, 66px)/.98 var(--display-font); letter-spacing: -.045em; }
+.heading h1:focus { outline: none; }
 .heading h1 em, .reading h2 em { font-family: var(--body-font); font-weight: 400; }
 .deck { max-width: 650px; margin: 16px 0 0; font: 19px/1.35 var(--body-font); color: var(--ink-soft); }
 .introduction { max-width: 740px; margin: 0 0 12px; }

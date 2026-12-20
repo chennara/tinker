@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { arcPath, cylinderConstructionBox, recedingCylinder, verticalCylinder, type Cylinder, type Point } from './geometry';
 import styles from './contours.module.css';
 import { contourDrawing } from './settings';
@@ -51,13 +50,9 @@ const descriptions: Record<View, string> = {
   receding: 'A cylinder extending away from the viewer. Equally spaced circular sections appear smaller and closer together toward the far end. Solid arcs show the near surface.',
 };
 export function ContourDiagram(props: DiagramProps) {
-  const id = useId();
   const { view, angle, direction, rear, construction = false } = props;
-  return <svg className={styles.diagram} viewBox={contourDrawing.viewBox} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
-    <title id={`${id}-title`}>{view === 'vertical'
-      ? construction ? 'Cylinder curves inside a construction box' : 'Cylinder curves above and below eye level'
-      : 'A foreshortened cylinder'}</title>
-    <desc id={`${id}-desc`}>{descriptions[view]}{construction && ' A dashed construction box surrounds the cylinder. Two square end faces are joined by four straight edges.'}{view !== 'receding' && ' The eye icon marks eye level.'}</desc>
+  const description = `${descriptions[view]}${construction ? ' A dashed construction box surrounds the cylinder. Two square end faces are joined by four straight edges.' : ''}${view !== 'receding' ? ' The eye icon marks eye level.' : ''}`;
+  return <svg className={styles.diagram} viewBox={contourDrawing.viewBox} role="img" aria-label={description}>
     {view !== 'receding' && <EyeLevel />}
     <CylinderDrawing model={view === 'vertical' ? verticalCylinder() : recedingCylinder(angle)} rear={rear} direction={direction} construction={construction} />
   </svg>;

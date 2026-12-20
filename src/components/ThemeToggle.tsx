@@ -64,7 +64,6 @@ export function ThemeToggle() {
   return <button
     type="button"
     aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     className={styles.toggle}
     onClick={toggle}
   >

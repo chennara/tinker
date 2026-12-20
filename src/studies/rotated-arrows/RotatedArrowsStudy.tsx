@@ -23,6 +23,7 @@ export function RotatedArrowsStudy() {
   const [playY, setPlayY] = useState(0);
   const [highlightFace, setHighlightFace] = useState(false);
   const broadFaceVisible = useMemo(() => makeView(playX, playY).faces.some(face => face.id === 'front' && face.visible), [playX, playY]);
+  const gridDescription = `Sixteen perspective views of the same ${gridShowArrow ? 'solid arrow' : 'construction box'} in a four-by-four grid. X rotation increases from left to right and Y rotation increases from bottom to top, at 0, 45, 70 and 90 degrees.${gridConstruction && gridShowArrow ? ' Construction boxes surround the arrows, with hidden edges dashed.' : ''}${!gridShowArrow ? ' The arrows are hidden to show only their construction boxes.' : ''}`;
   function toggleGridArrow() {
     if (gridShowArrow) setGridConstruction(true);
     setGridShowArrow(!gridShowArrow);
@@ -57,12 +58,12 @@ export function RotatedArrowsStudy() {
       <div className={study.paper}>
         <div className={study.paperHeading}><div><span className={study.figureNumber}>Fig. 01</span><h2>One arrow, different views</h2></div></div>
         <div className={styles.scrollRegion} tabIndex={0} aria-label="Rotation grid. Scroll horizontally on smaller screens.">
-          <div className={styles.board}>
+          <div className={styles.board} role="img" aria-label={gridDescription}>
             {angles.map((angle, index) => <span key={`y-${angle}`} className={styles.gridAngle} style={{ gridColumn: 1, gridRow: 4 - index }} aria-label={`Y rotation ${angle} degrees`}>{angle}°</span>)}
             {angles.map((angle, index) => <span key={`x-${angle}`} className={styles.gridAngle} style={{ gridColumn: index + 2, gridRow: 5 }} aria-label={`X rotation ${angle} degrees`}>{angle}°</span>)}
             {positions.map(position => <div key={position.id} className={styles.cell}
               style={{ gridColumn: position.column + 1, gridRow: position.row }}>
-              <Arrow x={position.x} y={position.y} label={position.name} construction={gridConstruction} showArrow={gridShowArrow} />
+              <Arrow x={position.x} y={position.y} label={position.name} construction={gridConstruction} showArrow={gridShowArrow} decorative />
             </div>)}
           </div>
         </div>

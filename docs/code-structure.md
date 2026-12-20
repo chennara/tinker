@@ -16,6 +16,8 @@ Observations use named fields for a stable ID, drawing mode, figure title, expla
 
 `StudyPractice` supplies the common practice box. Study 02’s `StudyQuiz` and Study 03’s paper exercises provide different contents inside that same wrapper.
 
+`StudyNavigation` follows the page's final section and uses registry order for the next destination. The final study links back to the catalogue. It stays right-aligned inside the content column at every screen size. Accessible labels name the next study. Following a link starts the destination at the top, and `Study` focuses its heading when it opens. The route wrapper supplies the bottom page spacing after this navigation.
+
 ## Circle projection
 
 `src/geometry/circleProjection.ts` projects a circular plane from its center and two radius vectors. Coordinates are relative to a camera looking along positive Z, with positive world Y pointing upward. A camera specifies focal length and the drawing origin.

@@ -77,7 +77,7 @@ button { cursor: pointer; }
 .back-link { display: block; border: 0; padding: 0; background: none; color: var(--ink-soft); text-underline-offset: 4px; font: 16px var(--display-font); cursor: pointer; }
 .back-link:hover { color: var(--ink); text-decoration: underline; }
 .about > .back-link { margin-bottom: 24px; }
-.study-page { max-width: 1280px; margin: 0 auto; }
+.study-page { max-width: 1280px; margin: 0 auto; padding-bottom: var(--page-bottom); }
 .page-browline { display: grid; grid-template-columns: 0 minmax(0, 1fr); align-items: baseline; }
 .page-browline > .back-link { justify-self: end; width: max-content; margin: 0 24px 0 0; white-space: nowrap; }
 .page-browline > p { margin: 0; }

@@ -4,7 +4,7 @@ import { makeView, projectedBox, visibleBoxEdges } from '../model/visibility';
 import type { FaceId, Vec2 } from '../model/geometry';
 import styles from '../rotation.module.css';
 
-interface Props { x: number; y: number; label: string; construction: boolean; showArrow?: boolean; highlightFront?: boolean }
+interface Props { x: number; y: number; label: string; construction: boolean; showArrow?: boolean; highlightFront?: boolean; decorative?: boolean }
 
 export const arrowFaceFills: Record<FaceId, string> = {
   front: 'var(--face-front)', back: 'var(--face-back)',
@@ -14,7 +14,7 @@ export const arrowFaceFills: Record<FaceId, string> = {
 };
 const pointsString = (points: readonly Vec2[]) => points.map(([x, y]) => `${x},${y}`).join(' ');
 
-export const Arrow = memo(function Arrow({ x, y, label, construction, showArrow = true, highlightFront = false }: Props) {
+export const Arrow = memo(function Arrow({ x, y, label, construction, showArrow = true, highlightFront = false, decorative = false }: Props) {
   const view = useMemo(() => makeView(x, y), [x, y]);
   const boxPoints = useMemo(() => projectedBox(x, y), [x, y]);
   const boxLines = useMemo(() => visibleBoxEdges(x, y), [x, y]);
@@ -22,7 +22,8 @@ export const Arrow = memo(function Arrow({ x, y, label, construction, showArrow 
   const frontFace = visibleFaces.find(face => face.id === 'front');
   const frontOnly = x === 0 && y === 0;
   const visibleKeys = new Set(boxLines.map(([a, b]) => [a, b].sort((u, v) => u - v).join(':')));
-  return <svg className={styles.arrow} viewBox="80 28 200 212" role="img" aria-label={`${label}: ${showArrow ? 'arrow' : 'construction box'}, rotated ${x} degrees around X and ${y} degrees around Y; perspective view`}>
+  const description = `${label}: ${showArrow ? 'solid arrow' : 'construction box'} in perspective. Rotated ${x} degrees around X and ${y} degrees around Y.${construction ? ' A construction box turns with the arrow. Hidden box edges are dashed.' : ''}${!showArrow ? ' The arrow is hidden so the box can be studied on its own.' : ''}${showArrow && highlightFront && frontFace ? ' A darker outline highlights the arrow-shaped face.' : ''}`;
+  return <svg className={styles.arrow} viewBox="80 28 200 212" role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : description}>
     {showArrow && visibleFaces.map(face => <polygon key={face.id} className={`${styles.face} ${highlightFront && face.id === 'front' ? styles.highlightedFace : ''}`} points={pointsString(face.points)} fill={arrowFaceFills[face.id]} />)}
     {construction && <g aria-hidden="true">
       {(frontOnly ? boxLines : boxEdges).map(([a, b], i) => <line key={i}
