@@ -52,6 +52,8 @@ Drawing exercises and quizzes share the quiet practice box in `src/components/st
 
 Guided observations share `src/components/study/StudyExplore.tsx` and its CSS module for figure headings, reset placement, margin notes and responsive navigation. Studies provide their own diagrams and controls through its slots.
 
+Numbered drawing surfaces use `StudyFigure`. Sliders, layer toggles and inline buttons use the shared controls in `src/components/controls/`, with component styles kept alongside their owners. Use CSS Modules for study-specific styling and avoid drawing IDs as CSS selectors.
+
 Each study may choose its own diagram scale, workspace arrangement and useful controls. Keep the shared page shell, typography, palette roles and calm editorial rhythm consistent across studies.
 
 ## Homepage

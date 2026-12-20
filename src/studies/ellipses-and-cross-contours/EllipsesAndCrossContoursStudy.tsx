@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { RangeControl, formatDegrees } from '../../components/controls/RangeControl';
+import { VisibilityToggle } from '../../components/controls/VisibilityToggle';
 import { Study } from '../../components/study/Study';
 import { StudyExplore, type StudyObservation } from '../../components/study/StudyExplore';
 import { StudyPractice } from '../../components/study/StudyPractice';
@@ -46,12 +48,12 @@ export function EllipsesAndCrossContoursStudy() {
       onNavigate={setStep} onReset={reset}
       controls={
         <div className={styles.controls}>
-          {observation.mode === 'receding' && <label className={study.sliderLabel} htmlFor="contours-angle">Rotate <output>{angle}°</output>
-            <input id="contours-angle" type="range" min={contourControls.turn.min} max={contourControls.turn.max} value={angle} onChange={event => setAngle(Number(event.target.value))} />
-          </label>}
-          {observation.showConstructionBox && <p><button type="button" className={study.textButton} aria-pressed={construction[observation.mode]} onClick={() => setConstruction(current => ({ ...current, [observation.mode]: !current[observation.mode] }))}>{construction[observation.mode] ? 'Hide' : 'Show'} construction box</button></p>}
-          <p><button type="button" className={study.textButton} aria-pressed={direction} onClick={() => setDirection(!direction)}>{direction ? 'Hide' : 'Show'} cylinder direction</button></p>
-          {observation.showFarArcs && <p><button type="button" className={study.textButton} aria-pressed={rear} onClick={() => setRear(!rear)}>{rear ? 'Hide' : 'Show'} far arcs</button></p>}
+          {observation.mode === 'receding' && <RangeControl label="Rotate" value={angle}
+            min={contourControls.turn.min} max={contourControls.turn.max} onChange={setAngle} formatValue={formatDegrees} />}
+          {observation.showConstructionBox && <p><VisibilityToggle label="construction box" visible={construction[observation.mode]}
+            onToggle={() => setConstruction(current => ({ ...current, [observation.mode]: !current[observation.mode] }))} /></p>}
+          <p><VisibilityToggle label="cylinder direction" visible={direction} onToggle={() => setDirection(current => !current)} /></p>
+          {observation.showFarArcs && <p><VisibilityToggle label="far arcs" visible={rear} onToggle={() => setRear(current => !current)} /></p>}
         </div>
       }
     >

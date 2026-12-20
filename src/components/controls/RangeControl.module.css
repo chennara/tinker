@@ -1,0 +1,3 @@
+.control { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: 14px; }
+.control output { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.control input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); min-height: 24px; cursor: pointer; }

@@ -1,0 +1,103 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, test } from 'vitest';
+import { EllipsesInPerspectiveStudy } from './ellipses-in-perspective/EllipsesInPerspectiveStudy';
+import { EllipsesAndCrossContoursStudy } from './ellipses-and-cross-contours/EllipsesAndCrossContoursStudy';
+import { RotatedArrowsStudy } from './rotated-arrows/RotatedArrowsStudy';
+
+describe('guided studies', () => {
+  test('ellipse navigation restores layers; reset restores the pose and focus stays usable', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><EllipsesInPerspectiveStudy /></MemoryRouter>);
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }));
+    const rotation = screen.getByRole('slider', { name: 'X rotation' });
+    const diagram = screen.getByRole('img');
+    const originalDrawing = diagram.innerHTML;
+    fireEvent.change(rotation, { target: { value: '45' } });
+    expect(rotation.getAttribute('aria-valuetext')).toBe('45°');
+    expect(diagram.innerHTML).not.toBe(originalDrawing);
+    await user.click(screen.getByRole('button', { name: 'Hide construction' }));
+    await user.click(screen.getByRole('button', { name: 'Hide centers and axes' }));
+    expect(diagram.querySelector('polygon')).toBeNull();
+    expect(diagram.querySelector('circle')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Next observation →' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.queryByRole('button', { name: 'Next observation →' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Hide construction', pressed: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Hide centers and axes', pressed: true })).toBeTruthy();
+    expect((rotation as HTMLInputElement).value).toBe('45');
+    const position = screen.getByRole('slider', { name: 'Horizontal position' });
+    fireEvent.change(position, { target: { value: '-7' } });
+    expect(position.getAttribute('aria-valuetext')).toBe('-0.7 units');
+
+    await user.click(screen.getByRole('button', { name: 'Reset view' }));
+    for (const slider of screen.getAllByRole('slider')) expect((slider as HTMLInputElement).value).toBe('0');
+    expect(diagram.innerHTML).toBe(originalDrawing);
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.queryByRole('slider', { name: 'Horizontal position' })).toBeNull();
+    expect((screen.getByRole('button', { name: 'Back' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  test('contour observations keep separate construction choices and reset all controls', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><EllipsesAndCrossContoursStudy /></MemoryRouter>);
+    await user.click(screen.getByRole('button', { name: 'Hide cylinder direction' }));
+    await user.click(screen.getByRole('button', { name: 'Hide far arcs' }));
+    expect(screen.queryByRole('button', { name: 'Reset view' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Next observation →' }));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Read the curves inside the box' }));
+    await user.click(screen.getByRole('button', { name: 'Hide construction box' }));
+    await user.click(screen.getByRole('button', { name: 'Next observation →' }));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Look along the cylinder' }));
+    expect((screen.getByRole('button', { name: 'Next observation →' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: /far arcs/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Hide construction box', pressed: true })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('button', { name: 'Show construction box', pressed: false })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Next observation →' }));
+    fireEvent.change(screen.getByRole('slider', { name: 'Rotate' }), { target: { value: '65' } });
+    await user.click(screen.getByRole('button', { name: 'Reset view' }));
+    expect(screen.getByRole('slider', { name: 'Rotate' }).getAttribute('aria-valuetext')).toBe('30°');
+    expect(screen.getByRole('button', { name: 'Hide cylinder direction', pressed: true })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('button', { name: 'Hide construction box', pressed: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Hide far arcs', pressed: true })).toBeTruthy();
+  });
+});
+
+describe('arrow visibility', () => {
+  test.each(['Observe the same arrow turning', 'Explore a rotation'])(
+    '%s always displays the arrow or its box, independently of the other view', async name => {
+      const user = userEvent.setup();
+      render(<MemoryRouter><RotatedArrowsStudy /></MemoryRouter>);
+      const active = within(screen.getByRole('region', { name }));
+      const other = within(screen.getByRole('region', { name: name === 'Explore a rotation' ? 'Observe the same arrow turning' : 'Explore a rotation' }));
+      await user.click(active.getByRole('button', { name: 'Hide the arrow' }));
+      expect(active.getByRole('button', { name: 'Show the arrow', pressed: false })).toBeTruthy();
+      expect(active.getByRole('button', { name: 'Hide construction', pressed: true })).toBeTruthy();
+      expect(active.getByRole('img').getAttribute('aria-label')).toMatch(/arrow is hidden|arrows are hidden/);
+      expect(other.getByRole('button', { name: 'Hide the arrow', pressed: true })).toBeTruthy();
+      expect(other.getByRole('button', { name: 'Show construction', pressed: false })).toBeTruthy();
+      await user.click(active.getByRole('button', { name: 'Hide construction' }));
+      expect(active.getByRole('button', { name: 'Hide the arrow', pressed: true })).toBeTruthy();
+      expect(active.getByRole('button', { name: 'Show construction', pressed: false })).toBeTruthy();
+    },
+  );
+
+  test('highlighting reveals a hidden arrow and resetting angles preserves its layers', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><RotatedArrowsStudy /></MemoryRouter>);
+    const playground = within(screen.getByRole('region', { name: 'Explore a rotation' }));
+    await user.click(playground.getByRole('button', { name: 'Hide the arrow' }));
+    await user.click(playground.getByRole('button', { name: 'arrow-shaped face' }));
+    expect(playground.getByRole('button', { name: 'Hide the arrow', pressed: true })).toBeTruthy();
+    expect(playground.getByRole('button', { name: 'arrow-shaped face', pressed: true })).toBeTruthy();
+    fireEvent.change(playground.getByRole('slider', { name: 'X rotation' }), { target: { value: '35' } });
+    await user.click(playground.getByRole('button', { name: 'Back to original' }));
+    expect(playground.getByRole('slider', { name: 'X rotation' }).getAttribute('aria-valuetext')).toBe('0°');
+    expect(playground.getByRole('button', { name: 'Hide construction', pressed: true })).toBeTruthy();
+  });
+});

@@ -16,7 +16,17 @@ Observations use named fields for a stable ID, drawing mode, figure title, expla
 
 `StudyPractice` supplies the common practice box. Study 02’s `StudyQuiz` and Study 03’s paper exercises provide different contents inside that same wrapper.
 
+`StudyFigure` owns the numbered paper surface, heading and optional reset action. Both guided observations and the arrow study compose it with their own drawings. Its styles live alongside the component rather than in the page shell stylesheet.
+
+Shared controls live in `src/components/controls/`. `RangeControl` provides a unique input ID, an associated label and output, numeric change events and a formatter used for both the displayed value and `aria-valuetext`. `VisibilityToggle` uses `aria-pressed` to indicate that its layer is visible. `TextButton` owns the common inline button appearance, and `ControlGroup.module.css` supplies slider grouping and compact visibility text.
+
+Each study keeps its own observation and reset state. The arrow study’s local `useArrowVisibility` hook shares the grid and playground rule that at least one of the arrow and its construction box must remain visible. Those two views have independent hook instances.
+
+Study-specific styles use CSS Modules. The ellipse module supplies its axis colors to the prose and drawing, with a scoped dark-mode override; shared palette tokens remain in `global.css`.
+
 `StudyNavigation` follows the page's final section and uses registry order for the next destination. The final study links back to the catalogue. It stays right-aligned inside the content column at every screen size. Accessible labels name the next study. Following a link starts the destination at the top, and `Study` focuses its heading when it opens. The route wrapper supplies the bottom page spacing after this navigation.
+
+`BackButton` uses BrowserRouter’s history index to return to a previous in-app entry. On a direct visit, including a replaced route alias, index zero falls back to the catalogue instead of leaving the app or doing nothing.
 
 ## Circle projection
 
@@ -32,4 +42,4 @@ Each circle study has a `settings.ts` module for camera presets, figure dimensio
 
 ## Verification
 
-Run `npm run check` for geometry tests, TypeScript checking and a production build. Geometry tests cover circle axes, edge-on projection, tangency, cylinder curvature, spacing and viewport bounds. Browser checks cover observation navigation, reset and layer defaults, route aliases, catalogue links, text selection and responsive layout.
+Run `npm run check` for geometry and interaction tests, TypeScript checking and a production build. Geometry tests cover circle axes, edge-on projection, tangency, cylinder curvature, spacing and viewport bounds. React Testing Library tests run in jsdom and cover observation navigation and focus, reset and layer defaults, arrow visibility, quiz scoring and retry, theme preferences, route aliases, catalogue links and direct-entry Back behavior. Visual browser checks remain necessary for text selection, theme colors and responsive layout.

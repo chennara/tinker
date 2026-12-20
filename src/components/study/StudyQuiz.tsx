@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { TextButton } from '../controls/TextButton';
 import { StudyPractice } from './StudyPractice';
-import study from './Study.module.css';
 import styles from './StudyQuiz.module.css';
 
 export interface StudyQuestion {
@@ -41,25 +41,24 @@ export function StudyQuiz({ questions }: { questions: readonly StudyQuestion[] }
       : `Question ${questionIndex + 1} of ${questions.length}`}</p>
     {question && <fieldset className={styles.question}>
       <legend>{question.prompt}</legend>
-      <div className={styles.answers}>{question.answers.map((answer, index) => <button
+      <div className={styles.answers}>{question.answers.map((answer, index) => <TextButton
         key={index}
         ref={index === 0 ? firstAnswer : undefined}
-        type="button"
-        className={`${study.textButton} ${selectedAnswer !== null && index === question.correctAnswer ? styles.correct : ''} ${selectedAnswer === index && index !== question.correctAnswer ? styles.incorrect : ''}`}
+        className={`${selectedAnswer !== null && index === question.correctAnswer ? styles.correct : ''} ${selectedAnswer === index && index !== question.correctAnswer ? styles.incorrect : ''}`}
         disabled={selectedAnswer !== null}
         onClick={() => {
           setSelectedAnswer(index);
-          if (index === question.correctAnswer) setScore(score + 1);
+          if (index === question.correctAnswer) setScore(current => current + 1);
         }}
-      >{answer}</button>)}</div>
+      >{answer}</TextButton>)}</div>
     </fieldset>}
     <p className={styles.feedback} aria-live="polite">{complete
       ? 'Try the drawing again to check anything that surprised you.'
       : selectedAnswer !== null && question
         ? `${selectedAnswer === question.correctAnswer ? 'That’s right.' : 'Take another look.'} ${question.explanation}`
         : ''}</p>
-    {(complete || selectedAnswer !== null) && <button ref={nextButton} className={study.textButton} type="button" onClick={advance}>
+    {(complete || selectedAnswer !== null) && <TextButton ref={nextButton} onClick={advance}>
       {complete ? 'Practice again' : questionIndex === questions.length - 1 ? 'See results' : 'Next question'}
-    </button>}
+    </TextButton>}
   </StudyPractice>;
 }

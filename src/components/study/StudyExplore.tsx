@@ -1,4 +1,6 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { TextButton } from '../controls/TextButton';
+import { StudyFigure } from './StudyFigure';
 import study from './Study.module.css';
 import styles from './StudyExplore.module.css';
 
@@ -44,13 +46,10 @@ export function StudyExplore({ observation, index, total, onNavigate, onReset, c
   }, [index, last, navigationFocus]);
 
   return <div className={`${study.studyRow} ${className}`}>
-    <section className={`${study.paper} ${figureClassName}`} aria-labelledby={`${id}-figure`}>
-      <div className={study.paperHeading}>
-        <div><span className={study.figureNumber}>Fig. {String(index + 1).padStart(2, '0')}</span><h2 id={`${id}-figure`}>{observation.figureTitle}</h2></div>
-        {observation.showReset && <button type="button" className={study.textButton} onClick={onReset}>Reset view</button>}
-      </div>
+    <StudyFigure number={index + 1} title={observation.figureTitle} className={figureClassName}
+      onReset={observation.showReset ? onReset : undefined}>
       {children}
-    </section>
+    </StudyFigure>
     <aside className={`${study.margin} ${styles.guide}`} aria-labelledby={`${id}-guide`}>
       <div className={study.note}>
         <p className={study.sectionNumber}>Explore · {index + 1} of {total}</p>
@@ -59,8 +58,8 @@ export function StudyExplore({ observation, index, total, onNavigate, onReset, c
       </div>
       <div className={styles.controls}>{controls}</div>
       <div className={styles.navigation}>
-        <button ref={backButton} type="button" className={study.textButton} disabled={index === 0} onClick={() => onNavigate(index - 1)}>Back</button>
-        {(!last || !hideNextAtEnd) && <button type="button" className={study.textButton} disabled={last} onClick={() => onNavigate(index + 1)}>Next observation →</button>}
+        <TextButton ref={backButton} disabled={index === 0} onClick={() => onNavigate(index - 1)}>Back</TextButton>
+        {(!last || !hideNextAtEnd) && <TextButton disabled={last} onClick={() => onNavigate(index + 1)}>Next observation →</TextButton>}
       </div>
     </aside>
   </div>;

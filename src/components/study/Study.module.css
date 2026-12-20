@@ -9,13 +9,6 @@
 .introduction p { font-size: 18px; line-height: 1.65; color: var(--ink-soft); margin: 0; }
 .introduction p + p { margin-top: 12px; }
 .studyRow { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; align-items: start; }
-.paper { min-width: 0; border-right: 1px solid var(--notebook-margin); background-color: var(--sheet); }
-.paperHeading { min-height: 76px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.paperHeading > div { display: flex; align-items: baseline; gap: 15px; }
-.figureNumber { color: var(--accent); font-size: 12px; white-space: nowrap; }
-.paperHeading h2, .paperHeading h3 { margin: 0; font: 400 26px/1.15 var(--display-font); }
-.paperHeading > span { color: var(--ink-soft); font: italic 13px var(--body-font); }
-.paperHeading > .textButton { flex-shrink: 0; white-space: nowrap; }
 .margin { display: flex; flex-direction: column; gap: 30px; padding-top: 16px; }
 .note { padding-top: 0; }
 .sectionNumber { display: block; margin-bottom: 14px; font: var(--browline-type); color: var(--ink-soft); }
@@ -23,31 +16,18 @@
 .note p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .note p:last-child { margin-bottom: 0; }
 .note small { display: block; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
-.textButton { display: inline; border: 0; padding: 2px 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
-.textButton[aria-pressed=true] { text-decoration-style: double; }
-.textButton:hover { color: var(--ink); }
 .reading { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: none; margin: 40px 0; }
 .reading h2 { font: 400 32px/1.06 var(--display-font); letter-spacing: -.02em; margin: 0 0 18px; }
 .reading p { margin: 0 0 12px; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
 .reading p:last-child { margin-bottom: 0; }
 .reading section:last-child { padding-left: 0; }
-.sliders { display: grid; gap: 20px; margin: 22px 0; }
-.sliderLabel { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: 14px; }
-.sliderLabel output { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.sliderLabel input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); min-height: 24px; cursor: pointer; }
-.compactVisibility { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
 @media (max-width: 980px) {
   .studyRow { grid-template-columns: 1fr; gap: 22px; }
   .margin { padding-top: 0; max-width: 580px; }
-  .paperHeading > div { gap: 10px; }
-  .studyRow > .paper { border-right: 0; }
   .studyRow > .margin { border-left: 1px solid var(--notebook-margin); padding-left: 20px; }
 }
 @media (max-width: 640px) {
   .heading h1 { font-size: clamp(40px, 9.5vw, 58px); }
-  .paperHeading { padding: 14px 10px; align-items: start; flex-direction: column; gap: 8px; }
-  .paperHeading > div { flex-wrap: wrap; }
-  .paperHeading h2, .paperHeading h3 { font-size: 23px; }
   .reading { grid-template-columns: 1fr; gap: 28px; margin: 32px 0; }
   .reading section:last-child { padding: 0; border-left: 0; }
   .reading h2 { font-size: 29px; }

@@ -1,0 +1,19 @@
+.study { --ellipse-major-axis: #246c78; --ellipse-minor-axis: #a45135; }
+:global(:root[data-theme=dark]) .study { --ellipse-major-axis: #7fc1cb; --ellipse-minor-axis: #e4a181; }
+.majorAxis { color: var(--ellipse-major-axis); }
+.minorAxis { color: var(--ellipse-minor-axis); }
+.equalAxes .majorAxis, .equalAxes .minorAxis { color: inherit; }
+.introduction { margin-bottom: 22px; }
+.diagram { display: block; width: 100%; }
+.drawing { fill: none; stroke: var(--drawing-ink); stroke-width: 1.6; }
+.square { stroke: var(--guide-ink); }
+.diagonal { stroke: var(--guide-faint); stroke-dasharray: 6 6; }
+.circle { stroke: var(--drawing-ink); stroke-width: 2.8; }
+.axis { stroke: var(--ink-soft); stroke-dasharray: 8 4; stroke-width: 1.5; }
+.axis.majorAxis { stroke: var(--ellipse-major-axis); }
+.axis.minorAxis { stroke: var(--ellipse-minor-axis); }
+.physicalCenter { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.ellipseCenter { fill: var(--ink); stroke: var(--sheet); stroke-width: 1; }
+.tangent { fill: var(--sheet); stroke: var(--ink-soft); }
+.workspace { --explore-guide-gap: 16px; }
+.workspace .controls { margin: 0; }

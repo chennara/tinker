@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { RangeControl, formatDegrees } from '../../components/controls/RangeControl';
+import { VisibilityToggle } from '../../components/controls/VisibilityToggle';
+import controls from '../../components/controls/ControlGroup.module.css';
 import { Study } from '../../components/study/Study';
 import { StudyExplore, type StudyObservation } from '../../components/study/StudyExplore';
 import { StudyQuiz, type StudyQuestion } from '../../components/study/StudyQuiz';
 import styles from '../../components/study/Study.module.css';
 import { EllipseProjectionDiagram } from './EllipseProjectionDiagram';
-import './ellipses.css';
+import ellipse from './ellipses.module.css';
 import { ellipseControls, ellipseScene } from './settings';
 import { hasDistinctAxes, projectCircle } from './geometry';
 
@@ -27,7 +30,7 @@ const observations = [
     mode: "circle",
     figureTitle: "Rotate a circle",
     title: "Find the two centers",
-    copy: <>The square’s diagonals meet at the perspective center. The <span className="ellipse-major-axis">major axis</span> is the ellipse’s longest diameter and the <span className="ellipse-minor-axis">minor axis</span> its shortest. They cross at the ellipse center. With both rotations at 0°, the diameters are equal.</>,
+    copy: <>The square’s diagonals meet at the perspective center. The <span className={ellipse.majorAxis}>major axis</span> is the ellipse’s longest diameter and the <span className={ellipse.minorAxis}>minor axis</span> its shortest. They cross at the ellipse center. With both rotations at 0°, the diameters are equal.</>,
     task: "Start with both rotations at 0°. Change X rotation, then try Y rotation on its own. Follow the axes and compare the two centers.",
     showReset: true,
     showPositionControl: false,
@@ -41,7 +44,7 @@ const observations = [
     mode: "circle",
     figureTitle: "Move the circle",
     title: "Move the circle across",
-    copy: <>After you rotate the circle, moving it left or right changes how directly you see its face. Compare the <span className="ellipse-minor-axis">minor axis</span> with the <span className="ellipse-major-axis">major axis</span>. The closer their lengths, the rounder and more open the ellipse appears.</>,
+    copy: <>After you rotate the circle, moving it left or right changes how directly you see its face. Compare the <span className={ellipse.minorAxis}>minor axis</span> with the <span className={ellipse.majorAxis}>major axis</span>. The closer their lengths, the rounder and more open the ellipse appears.</>,
     task: "Set X rotation to 0° and Y rotation to 45°, then move Horizontal position from left to right. The ellipse becomes rounder and more open. With both rotations at 0°, it stays round as it moves.",
     showReset: true,
     showPositionControl: true,
@@ -84,8 +87,8 @@ export function EllipsesInPerspectiveStudy() {
     label="02 / Ellipses"
     title={<>Ellipses in<br /><em>perspective</em></>}
     description="See how a circle changes as it rotates."
-    className={`perspective-study${distinctAxes ? '' : ' ellipse-equal-axes'}`}
-    introductionClassName="perspective-introduction"
+    className={`${ellipse.study} ${distinctAxes ? '' : ellipse.equalAxes}`}
+    introductionClassName={ellipse.introduction}
     introduction={<>
       <p>Follow the circle as it rotates. Its drawing changes from round to elliptical. The square around it gives you a guide for shaping the curve and placing its center.</p>
       <p>Rotate the circle, then move it left or right at the same height. Notice how the ellipse changes.</p>
@@ -93,28 +96,26 @@ export function EllipsesInPerspectiveStudy() {
   >
     <StudyExplore observation={observation} index={step} total={observations.length}
       onNavigate={changeStep} onReset={reset} hideNextAtEnd navigationFocus="back-at-end"
-      className="perspective-workspace" figureClassName="perspective-demo"
+      className={ellipse.workspace}
       controls={
-        <div className={`${styles.sliders} projection-controls`}>
-          <label className={styles.sliderLabel} htmlFor="circle-rotation-x">X rotation <output>{rotationX}°</output>
-            <input id="circle-rotation-x" aria-label="X rotation" type="range" min={ellipseControls.rotation.min} max={ellipseControls.rotation.max} value={rotationX} onChange={event => setRotationX(Number(event.target.value))} />
-          </label>
-          <label className={styles.sliderLabel} htmlFor="circle-rotation-y">Y rotation <output>{rotationY}°</output>
-            <input id="circle-rotation-y" aria-label="Y rotation" type="range" min={ellipseControls.rotation.min} max={ellipseControls.rotation.max} value={rotationY} onChange={event => setRotationY(Number(event.target.value))} />
-          </label>
-          {observation.showPositionControl && <label className={styles.sliderLabel} htmlFor="circle-position">Horizontal position <output>{(position * ellipseControls.position.unitsPerStep).toFixed(1)} units</output>
-            <input id="circle-position" aria-label="Horizontal position" type="range" min={ellipseControls.position.min} max={ellipseControls.position.max} step={ellipseControls.position.step} value={position} aria-valuetext={`${(position * ellipseControls.position.unitsPerStep).toFixed(1)} units`} onChange={event => setPosition(Number(event.target.value))} />
-          </label>}
-          <p className={`${styles.compactVisibility} projection-visibility`}>
-            <button type="button" className={styles.textButton} aria-pressed={construction} onClick={() => setConstruction(!construction)}>{construction ? 'Hide construction' : 'Show construction'}</button> to follow the curve.<br />
-            <button type="button" className={styles.textButton} aria-pressed={axes} onClick={() => setAxes(!axes)}>{axes ? 'Hide centers and axes' : 'Show centers and axes'}</button> to compare.<br />
+        <div className={`${controls.sliders} ${ellipse.controls}`}>
+          <RangeControl label="X rotation" value={rotationX} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
+            onChange={setRotationX} formatValue={formatDegrees} />
+          <RangeControl label="Y rotation" value={rotationY} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
+            onChange={setRotationY} formatValue={formatDegrees} />
+          {observation.showPositionControl && <RangeControl label="Horizontal position" value={position}
+            min={ellipseControls.position.min} max={ellipseControls.position.max} step={ellipseControls.position.step}
+            onChange={setPosition} formatValue={value => `${(value * ellipseControls.position.unitsPerStep).toFixed(1)} units`} />}
+          <p className={controls.visibility}>
+            <VisibilityToggle label="construction" visible={construction} onToggle={() => setConstruction(current => !current)} /> to follow the curve.<br />
+            <VisibilityToggle label="centers and axes" visible={axes} onToggle={() => setAxes(current => !current)} /> to compare.<br />
           </p>
         </div>
       }
     >
       <EllipseProjectionDiagram plane={plane} construction={construction} axes={axes} />
     </StudyExplore>
-    <div className={`${styles.reading} perspective-notes`} aria-label="Drawing notes">
+    <div className={styles.reading} aria-label="Drawing notes">
       <section><span className={styles.sectionNumber}>Notice / 01</span><h2>Shape and<br /><em>symmetry</em></h2>
         <p>Each axis divides the ellipse into two matching halves. The curve stays symmetrical about its axes as they turn with the ellipse.</p>
         <p>Rotation sends part of the circle’s diameter into depth, so it appears shorter in the drawing. As the view approaches edge-on, the ellipse narrows.</p>

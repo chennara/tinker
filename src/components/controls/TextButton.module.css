@@ -1,0 +1,3 @@
+.button { display: inline; border: 0; padding: 2px 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.button[aria-pressed=true] { text-decoration-style: double; }
+.button:hover { color: var(--ink); }
