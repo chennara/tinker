@@ -1,3 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="7" y="4" width="18" height="24" rx="0" fill="none" stroke="#626262" stroke-width="2" stroke-linejoin="miter" transform="rotate(9 16 16)" />
+  <style>
+    :root { color: #626262; }
+    @media (prefers-color-scheme: dark) { :root { color: #c8c9c1; } }
+  </style>
+  <path d="M7 5 27 9 23 27 5 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" />
 </svg>

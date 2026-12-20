@@ -42,7 +42,7 @@ Place explanations close to the drawing they describe. A narrow note column can 
 
 Use whitespace to separate ideas. Keep related paragraphs together and use larger gaps for a new subject or figure. Align notes consistently with their drawing instead of positioning each one by eye.
 
-Keep the Tinker mark and navigation together in the page's content column, on the same paper background without a separator. Header and page content share a 1280px maximum width and the `--page-gutter` spacing. All pages use `--page-bottom` for generous space after the last content. Navigation uses a quiet underline for the current page, hover and keyboard focus.
+Keep the Tinker mark and navigation together in the page's content column, on the same paper background without a separator. The mark is a single unfilled tilted plane, shared by the header and favicon. Header and page content share a 1280px maximum width and the `--page-gutter` spacing. All pages use `--page-bottom` for generous space after the last content. Navigation uses a quiet underline for the current page, hover and keyboard focus.
 
 ## Drawings and controls
 

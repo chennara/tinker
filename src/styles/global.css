@@ -40,10 +40,7 @@ button { cursor: pointer; }
 .topbar { position: relative; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px clamp(28px, 4vw, 48px); padding: 32px var(--page-gutter) 16px; color: var(--ink-soft); }
 .header-theme { position: absolute; inset-block-start: 46px; inset-inline-start: calc(100% - var(--page-gutter) + 24px); }
 .brand { display: inline-flex; justify-self: start; align-items: center; gap: 11px; min-height: 44px; font: 400 20px / 1 var(--display-font); text-decoration: none; color: var(--ink); }
-.brand-mark { position: relative; display: block; width: 28px; height: 25px; overflow: visible; }
-.brand-mark i { position: absolute; display: block; overflow: visible; border: 1px solid var(--ink-soft); transform: rotate(-1deg); }
-.brand-mark i:first-child { width: 13px; height: 20px; left: 1px; top: 3px; }
-.brand-mark i:last-child { width: 10px; height: 13px; right: 1px; bottom: 2px; transform: rotate(9deg); }
+.brand-mark { display: block; flex: 0 0 auto; width: 28px; height: 28px; fill: none; stroke: var(--drawing-ink); stroke-width: 2; stroke-linejoin: miter; }
 .topbar nav { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-left: auto; text-align: right; }
 .topbar nav a { font: 17px var(--display-font); text-decoration: none; text-underline-offset: 5px; }
 .topbar nav a:hover, .topbar nav a:focus-visible, .topbar nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ink-soft); }

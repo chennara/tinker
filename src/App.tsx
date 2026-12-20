@@ -7,7 +7,7 @@ import { StudyNavigation } from './components/study/StudyNavigation';
 import './styles/global.css';
 
 function Header() {
-  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><span className="brand-mark" aria-hidden="true"><i /><i /></span><span>Tinker</span></Link><nav aria-label="Main navigation"><NavLink to="/about">About</NavLink></nav><div className="header-theme"><ThemeToggle /></div></header>;
+  return <header className="topbar"><Link className="brand" to="/" aria-label="Tinker home"><svg className="brand-mark" aria-hidden="true" viewBox="0 0 32 32"><path d="M7 5 27 9 23 27 5 22Z" /></svg><span>Tinker</span></Link><nav aria-label="Main navigation"><NavLink to="/about">About</NavLink></nav><div className="header-theme"><ThemeToggle /></div></header>;
 }
 function Home() {
   return <main className="home">
