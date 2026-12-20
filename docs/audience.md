@@ -16,6 +16,8 @@ Readers can explore freely. Testing understanding should come from observing a r
 
 Use an informal, direct and respectful voice. Explain subject-specific terms where they become useful. Describe what changes in the actual example before introducing an analogy.
 
+Start slider labels with an action: “Rotate around X,” “Rotate the circle,” “Move left or right” or “Rotate the cylinder.” Use the same wording for equivalent controls across studies and in nearby instructions.
+
 Avoid rhetorical questions that state the obvious, unnecessary invitations to imagine things, academic phrasing and slogans.
 
 Use short connected sentences. Do not use semicolons or dashes to connect ideas in reader-facing prose. Split the thought into sentences instead. Keep terminology consistent and name the specific part or relationship being discussed.

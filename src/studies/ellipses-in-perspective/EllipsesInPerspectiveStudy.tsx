@@ -20,7 +20,9 @@ const questions = [
 ] as const satisfies readonly StudyQuestion[];
 
 interface EllipseObservation extends StudyObservation<'circle'> {
-  layers: { construction: boolean; axes: boolean };
+  layers: { construction: boolean; centers: boolean; axes: boolean };
+  pose: { rotationX: number; rotationY: number; position: number };
+  showYRotationControl: boolean;
   showPositionControl: boolean;
 }
 
@@ -28,15 +30,35 @@ const observations = [
   {
     id: "rotate",
     mode: "circle",
-    figureTitle: "Rotate a circle",
-    title: "Find the two centers",
-    copy: <>The square’s diagonals meet at the perspective center. The <span className={ellipse.majorAxis}>major axis</span> is the ellipse’s longest diameter and the <span className={ellipse.minorAxis}>minor axis</span> its shortest. They cross at the ellipse center. With both rotations at 0°, the diameters are equal.</>,
-    task: "Start with both rotations at 0°. Change X rotation, then try Y rotation on its own. Follow the axes and compare the two centers.",
+    figureTitle: "Turn a circle",
+    title: "Watch the shape change",
+    copy: "The circle stays the same shape as it turns. Its drawing becomes an ellipse that looks narrower toward edge-on.",
+    task: "Rotate the circle slowly away from 0°. Watch the ellipse flatten, then bring it back to round.",
     showReset: true,
+    showYRotationControl: false,
     showPositionControl: false,
+    pose: { rotationX: 0, rotationY: 0, position: 0 },
+    layers: {
+      construction: false,
+      centers: false,
+      axes: false
+    }
+  },
+  {
+    id: "centers",
+    mode: "circle",
+    figureTitle: "One circle, two centers",
+    title: "Compare the two centers",
+    copy: <>The open marker is the <strong>perspective center</strong>, where the circle’s real center appears. Find it where the square’s diagonals cross. The filled marker is the <strong>ellipse center</strong>, the middle of the oval on the page.</>,
+    task: "At 0° on both rotations, the centers meet. Rotate around X, then around Y separately, to see how they move apart.",
+    showReset: true,
+    showYRotationControl: true,
+    showPositionControl: false,
+    pose: { rotationX: 0, rotationY: 0, position: 0 },
     layers: {
       construction: true,
-      axes: true
+      centers: true,
+      axes: false
     }
   },
   {
@@ -44,23 +66,27 @@ const observations = [
     mode: "circle",
     figureTitle: "Move the circle",
     title: "Move the circle across",
-    copy: <>After you rotate the circle, moving it left or right changes how directly you see its face. Compare the <span className={ellipse.minorAxis}>minor axis</span> with the <span className={ellipse.majorAxis}>major axis</span>. The closer their lengths, the rounder and more open the ellipse appears.</>,
-    task: "Set X rotation to 0° and Y rotation to 45°, then move Horizontal position from left to right. The ellipse becomes rounder and more open. With both rotations at 0°, it stays round as it moves.",
+    copy: "Moving the tilted circle changes how directly you see its face. A rounder ellipse looks more open.",
+    task: "Move the circle from left to right. Watch the ellipse become more open. Then try the two rotation controls.",
     showReset: true,
+    showYRotationControl: true,
     showPositionControl: true,
+    pose: { rotationX: 0, rotationY: 45, position: ellipseControls.position.min },
     layers: {
       construction: true,
-      axes: true
+      centers: true,
+      axes: false
     }
   }
 ] as const satisfies readonly EllipseObservation[];
 
 export function EllipsesInPerspectiveStudy() {
-  const [rotationX, setRotationX] = useState<number>(ellipseControls.rotation.initial);
-  const [rotationY, setRotationY] = useState<number>(ellipseControls.rotation.initial);
-  const [position, setPosition] = useState<number>(ellipseControls.position.initial);
+  const [rotationX, setRotationX] = useState<number>(observations[0].pose.rotationX);
+  const [rotationY, setRotationY] = useState<number>(observations[0].pose.rotationY);
+  const [position, setPosition] = useState<number>(observations[0].pose.position);
   const [step, setStep] = useState(0);
   const [construction, setConstruction] = useState<boolean>(observations[0].layers.construction);
+  const [centers, setCenters] = useState<boolean>(observations[0].layers.centers);
   const [axes, setAxes] = useState<boolean>(observations[0].layers.axes);
   const observation = observations[step];
   const drawingPosition = observation.showPositionControl ? position : ellipseControls.position.initial;
@@ -70,15 +96,15 @@ export function EllipsesInPerspectiveStudy() {
 
   function changeStep(next: number) {
     setStep(next);
-    setConstruction(observations[next].layers.construction);
-    setAxes(observations[next].layers.axes);
+    restoreObservation(observations[next]);
   }
 
-  function reset() {
-    setRotationX(ellipseControls.rotation.initial);
-    setRotationY(ellipseControls.rotation.initial);
-    setPosition(ellipseControls.position.initial);
+  function restoreObservation(observation: EllipseObservation) {
+    setRotationX(observation.pose.rotationX);
+    setRotationY(observation.pose.rotationY);
+    setPosition(observation.pose.position);
     setConstruction(observation.layers.construction);
+    setCenters(observation.layers.centers);
     setAxes(observation.layers.axes);
   }
 
@@ -89,35 +115,34 @@ export function EllipsesInPerspectiveStudy() {
     description="See how a circle changes as it rotates."
     className={`${ellipse.study} ${distinctAxes ? '' : ellipse.equalAxes}`}
     introductionClassName={ellipse.introduction}
-    introduction={<>
-      <p>Follow the circle as it rotates. Its drawing changes from round to elliptical. The square around it gives you a guide for shaping the curve and placing its center.</p>
-      <p>Rotate the circle, then move it left or right at the same height. Notice how the ellipse changes.</p>
-    </>}
+    introduction={<p>Turn a circle to see how its drawing changes. Then compare its two centers and move it across the view.</p>}
   >
     <StudyExplore observation={observation} index={step} total={observations.length}
-      onNavigate={changeStep} onReset={reset} hideNextAtEnd navigationFocus="back-at-end"
+      onNavigate={changeStep} onReset={() => restoreObservation(observation)} hideNextAtEnd
       className={ellipse.workspace}
       controls={
         <div className={`${controls.sliders} ${ellipse.controls}`}>
-          <RangeControl label="X rotation" value={rotationX} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
+          <RangeControl label={observation.showYRotationControl ? 'Rotate around X' : 'Rotate the circle'} value={rotationX} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
             onChange={setRotationX} formatValue={formatDegrees} />
-          <RangeControl label="Y rotation" value={rotationY} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
-            onChange={setRotationY} formatValue={formatDegrees} />
-          {observation.showPositionControl && <RangeControl label="Horizontal position" value={position}
+          {observation.showYRotationControl && <RangeControl label="Rotate around Y" value={rotationY} min={ellipseControls.rotation.min} max={ellipseControls.rotation.max}
+            onChange={setRotationY} formatValue={formatDegrees} />}
+          {observation.showPositionControl && <RangeControl label="Move left or right" value={position}
             min={ellipseControls.position.min} max={ellipseControls.position.max} step={ellipseControls.position.step}
             onChange={setPosition} formatValue={value => `${(value * ellipseControls.position.unitsPerStep).toFixed(1)} units`} />}
-          <p className={controls.visibility}>
+          {observation.id !== 'rotate' && <p className={controls.visibility}>
             <VisibilityToggle label="construction" visible={construction} onToggle={() => setConstruction(current => !current)} /> to follow the curve.<br />
-            <VisibilityToggle label="centers and axes" visible={axes} onToggle={() => setAxes(current => !current)} /> to compare.<br />
-          </p>
+            <VisibilityToggle label="centers" visible={centers} onToggle={() => setCenters(current => !current)} /> to compare.
+            {observation.showPositionControl && <><br /><VisibilityToggle label="ellipse axes" visible={axes} onToggle={() => setAxes(current => !current)} /></>}
+          </p>}
+          {observation.showPositionControl && axes && <p className={ellipse.axisNote}>The <span className={ellipse.majorAxis}>major axis</span> is the longest diameter. The <span className={ellipse.minorAxis}>minor axis</span> is the shortest. They cross at the ellipse center.</p>}
         </div>
       }
     >
-      <EllipseProjectionDiagram plane={plane} construction={construction} axes={axes} />
+      <EllipseProjectionDiagram plane={plane} construction={construction} centers={centers} axes={axes} tangents={observation.showPositionControl} />
     </StudyExplore>
     <div className={styles.reading} aria-label="Drawing notes">
       <section><span className={styles.sectionNumber}>Notice / 01</span><h2>Shape and<br /><em>symmetry</em></h2>
-        <p>Each axis divides the ellipse into two matching halves. The curve stays symmetrical about its axes as they turn with the ellipse.</p>
+        <p>The ellipse’s longest and shortest diameters are its major and minor axes. Each divides the curve into two matching halves.</p>
         <p>Rotation sends part of the circle’s diameter into depth, so it appears shorter in the drawing. As the view approaches edge-on, the ellipse narrows.</p>
       </section>
       <section><span className={styles.sectionNumber}>Notice / 02</span><h2>One circle,<br /><em>two centers</em></h2>

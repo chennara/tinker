@@ -17,7 +17,7 @@ interface ContourObservation extends StudyObservation<View> {
 const observations = [
   { id: 'vertical', mode: 'vertical', showReset: false, showFarArcs: true, showConstructionBox: false, figureTitle: 'Above and below eye level', title: 'Compare the curves', copy: 'The cross-contour lines follow equal-sized circles around the cylinder. The solid curves show the near side. Above eye level they bow upward. Below it they bow downward. At eye level they appear straight.', task: 'Compare the solid curves above, at and below eye level. Hide the far arcs to follow only the near surface.' },
   { id: 'construction', mode: 'vertical', showReset: false, showFarArcs: true, showConstructionBox: true, figureTitle: 'Bound the cylinder with a box', title: 'Read the curves inside the box', copy: 'The same cylinder now sits inside a construction box. Its square ends bound the circular ends, while its long edges follow the cylinder’s direction. Use this frame to read how the near arcs bend above and below eye level.', task: 'Compare the curves against the box’s straight edges. Hide the box to check the same curves on their own.' },
-  { id: 'receding', mode: 'receding', showReset: true, showFarArcs: false, showConstructionBox: true, figureTitle: 'Into depth', title: 'Look along the cylinder', copy: 'These circular sections are equally spaced along a straight cylinder. Toward the far end, their spacing compresses and their major diameters get shorter. Their minor diameters can grow, making the farther ellipses wider and more open. Each section is seen from a different viewing direction.', task: 'Try 65° and compare the near and far ellipses. The far one is shorter but wider. Hide the box to follow the cylinder’s straight outer contours, which touch every ring.' },
+  { id: 'receding', mode: 'receding', showReset: true, showFarArcs: false, showConstructionBox: true, figureTitle: 'Into depth', title: 'Look along the cylinder', copy: 'These circular sections are equally spaced along a straight cylinder. Toward the far end, their spacing compresses and their major diameters get shorter. Their minor diameters can grow, making the farther ellipses wider and more open. Each section is seen from a different viewing direction.', task: 'Rotate the cylinder to 65° and compare the near and far ellipses. The far one is shorter but wider. Hide the box to follow the cylinder’s straight outer contours, which touch every ring.' },
 ] as const satisfies readonly ContourObservation[];
 
 export function EllipsesAndCrossContoursStudy() {
@@ -48,7 +48,7 @@ export function EllipsesAndCrossContoursStudy() {
       onNavigate={setStep} onReset={reset}
       controls={
         <div className={styles.controls}>
-          {observation.mode === 'receding' && <RangeControl label="Rotate" value={angle}
+          {observation.mode === 'receding' && <RangeControl label="Rotate the cylinder" value={angle}
             min={contourControls.turn.min} max={contourControls.turn.max} onChange={setAngle} formatValue={formatDegrees} />}
           {observation.showConstructionBox && <p><VisibilityToggle label="construction box" visible={construction[observation.mode]}
             onToggle={() => setConstruction(current => ({ ...current, [observation.mode]: !current[observation.mode] }))} /></p>}

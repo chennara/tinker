@@ -17,3 +17,4 @@
 .tangent { fill: var(--sheet); stroke: var(--ink-soft); }
 .workspace { --explore-guide-gap: 16px; }
 .workspace .controls { margin: 0; }
+.axisNote { margin: 12px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }

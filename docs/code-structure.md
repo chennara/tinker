@@ -12,7 +12,7 @@ To add a study, implement its page and preview, add one registry entry, and docu
 
 Observations use named fields for a stable ID, drawing mode, figure title, explanation, drawing task and reset visibility. Study-specific settings extend that type, such as Study 02’s default construction layers and Study 03’s optional far arcs. Drawing choices depend on the observation’s mode rather than its position in the sequence.
 
-`StudyExplore` preserves each study’s navigation conventions. Study 02 omits Next on its final observation and focuses Back when that observation opens. Study 03 keeps a disabled Next button and focuses the explanatory heading after navigation. Their shared responsive layout lives in `StudyExplore.module.css`.
+`StudyExplore` preserves each study’s navigation conventions. Study 02 omits Next on its final observation. Study 03 keeps a disabled Next button. Both focus the explanatory heading after navigation. Their shared responsive layout lives in `StudyExplore.module.css`.
 
 `StudyPractice` supplies the common practice box. Study 02’s `StudyQuiz` and Study 03’s paper exercises provide different contents inside that same wrapper.
 

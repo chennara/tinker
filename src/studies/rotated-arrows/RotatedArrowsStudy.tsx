@@ -82,17 +82,17 @@ export function RotatedArrowsStudy() {
           <p className={styles.poseCaption} aria-live="polite">{playX === 0 && playY === 0 ? 'Original position' : `X ${playX}° · Y ${playY}°`}</p><div className={styles.interactiveDrawing}><Arrow x={playX} y={playY} label="Interactive arrow" construction={play.construction} showArrow={play.showArrow} highlightFront={highlightFace} /></div>
         </StudyFigure>
         <aside className={`${study.margin} ${styles.playgroundMargin}`} aria-label="Interactive rotation controls and notes">
-          <div className={study.note}><h3>Before you move it</h3><p>Will the arrow-shaped face look wider or narrower as X turns? Guess, then move the slider.</p>
+          <div className={study.note}><h3>Before you move it</h3><p>Will the arrow-shaped face look wider or narrower as X turns? Guess, then rotate around X.</p>
             <div className={controls.sliders}>
-              <RangeControl label="X rotation" value={playX} min={0} max={90} onChange={setPlayX} formatValue={formatDegrees} />
-              <RangeControl label="Y rotation" value={playY} min={0} max={90} onChange={setPlayY} formatValue={formatDegrees} />
+              <RangeControl label="Rotate around X" value={playX} min={0} max={90} onChange={setPlayX} formatValue={formatDegrees} />
+              <RangeControl label="Rotate around Y" value={playY} min={0} max={90} onChange={setPlayY} formatValue={formatDegrees} />
             </div>
           </div>
           <p className={controls.visibility}><VisibilityToggle label="construction" visible={play.construction} onToggle={play.toggleConstruction} /> to follow the box.<br /><VisibilityToggle label="the arrow" visible={play.showArrow} onToggle={play.toggleArrow} /> to compare.</p>
         </aside>
       </div>
       <div className={styles.figureNotes}>
-            <p className={styles.observation}>{playX === 0 && playY === 0 ? 'Start with Y at 0°. Move X slowly and compare what happens with your guess.' : playY === 0 ? 'The arrow-shaped face gets narrower as X turns. Its real width stays the same.' : playX === 0 ? 'The tip and base appear closer together as Y increases. The near end also looks larger than the far end.' : 'Both turns are active. Try reducing one angle. Which face do you expect to see more of?'}</p>
+            <p className={styles.observation}>{playX === 0 && playY === 0 ? 'Start with Y at 0°. Rotate around X slowly and compare what happens with your guess.' : playY === 0 ? 'The arrow-shaped face gets narrower as X turns. Its real width stays the same.' : playX === 0 ? 'The tip and base appear closer together as Y increases. The near end also looks larger than the far end.' : 'Both turns are active. Try reducing one angle. Which face do you expect to see more of?'}</p>
           <div className={study.note}><p>Follow the <TextButton aria-pressed={highlightFace} onClick={() => { setHighlightFace(current => !current); play.revealArrow(); }}>arrow-shaped face</TextButton> as it turns. Click or tap the words to toggle the outline.</p><small>{highlightFace && !play.showArrow ? 'Show the arrow to follow its arrow-shaped face.' : highlightFace && !broadFaceVisible ? 'The arrow-shaped face has turned out of view. Reduce an angle to find it again.' : 'The darker outline follows that one flat surface through the turns.'}</small></div>
       </div>
 
